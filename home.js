@@ -323,7 +323,6 @@
         currentSpendPerMonth: field("roi-current-spend").value,
         engineerSeat: field("roi-eng-seat").value,
         officeSeat: field("roi-office-seat").value,
-        billing: field("roi-billing").value,
       });
 
       out("roi-hours-out", `${signedNum(r.hoursPerMonth)} hrs`);
@@ -334,7 +333,7 @@
         "roi-sub-detail",
         r.seatLines.length
           ? r.seatLines.map((l) => `${l.count} \u00d7 ${l.name}`).join(" + ") +
-              (r.inputs.billing === "yearly" ? `, billed yearly (${money.format(r.subscriptionBilledPerYear)} / year)` : ", billed monthly") +
+              ", billed monthly" +
               ", ex VAT"
           : "no per-user plan"
       );
@@ -373,9 +372,8 @@
           const el = field(id);
           if (el && el.dataset.example !== undefined) el.value = el.dataset.example;
         });
-        field("roi-eng-seat").value = "lite";
+        field("roi-eng-seat").value = "field";
         field("roi-office-seat").value = "office";
-        field("roi-billing").value = "monthly";
         updateRoi();
       });
     }
@@ -385,9 +383,8 @@
           const el = field(id);
           if (el) el.value = "";
         });
-        field("roi-eng-seat").value = "lite";
+        field("roi-eng-seat").value = "field";
         field("roi-office-seat").value = "office";
-        field("roi-billing").value = "monthly";
         updateRoi();
       });
     }
