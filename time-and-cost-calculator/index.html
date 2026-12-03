@@ -131,7 +131,7 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/site.css?v=e36efde3ab3d" />
+    <link rel="stylesheet" href="/site.css?v=e09cb0dfbcbe" />
     <script src="/site.js" defer></script>
     <script src="/cookie-consent.js" defer></script>
     <script src="/demo-form.js" defer></script>
@@ -369,11 +369,12 @@
               </div>
 
               <fieldset class="roi-field roi-seats">
-                <legend>8. Users and billing</legend>
+                <legend>8. Users</legend>
                 <div class="roi-seat-row">
                   <label for="roi-eng-seat">Engineers on</label>
                   <select id="roi-eng-seat" name="engineerSeat">
-                    <option value="lite" selected>Lite (£35 / month)</option>
+                    <option value="lite">Lite (£15 / month)</option>
+                    <option value="field" selected>Field (£29 / month)</option>
                     <option value="office">Office (£65 / month)</option>
                     <option value="design">Design (£95 / month)</option>
                   </select>
@@ -381,20 +382,12 @@
                 <div class="roi-seat-row">
                   <label for="roi-office-seat">Office users on</label>
                   <select id="roi-office-seat" name="officeSeat">
-                    <option value="lite">Lite (£35 / month)</option>
+                    <option value="lite">Lite (£15 / month)</option>
+                    <option value="field">Field (£29 / month)</option>
                     <option value="office" selected>
                       Office (£65 / month)
                     </option>
                     <option value="design">Design (£95 / month)</option>
-                  </select>
-                </div>
-                <div class="roi-seat-row">
-                  <label for="roi-billing">Billing</label>
-                  <select id="roi-billing" name="billing">
-                    <option value="monthly" selected>Monthly</option>
-                    <option value="yearly">
-                      Yearly (£350 / £650 / £950 per user)
-                    </option>
                   </select>
                 </div>
               </fieldset>

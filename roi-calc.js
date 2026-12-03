@@ -4,9 +4,10 @@
 // A month is averaged as 52 weeks / 12 months.
 
 const SEAT_PRICES = Object.freeze({
-  lite: Object.freeze({ name: "Lite", monthly: 35, yearly: 350 }),
-  office: Object.freeze({ name: "Office", monthly: 65, yearly: 650 }),
-  design: Object.freeze({ name: "Design", monthly: 95, yearly: 950 }),
+  lite: Object.freeze({ name: "Lite", monthly: 15 }),
+  field: Object.freeze({ name: "Field", monthly: 29 }),
+  office: Object.freeze({ name: "Office", monthly: 65 }),
+  design: Object.freeze({ name: "Design", monthly: 95 }),
 });
 
 // Optional, separate, never included in the net figure.
@@ -54,9 +55,8 @@ function calcRoi(input = {}) {
   // Optional: what the visitor pays now, per month, for the software or
   // per-certificate fees Compliar would replace. Blank means "not given".
   const currentSpendPerMonth = clampNumber(input.currentSpendPerMonth, LIMITS.currentSpendPerMonth);
-  const engineerSeat = seatKey(input.engineerSeat, "lite");
+  const engineerSeat = seatKey(input.engineerSeat, "field");
   const officeSeat = seatKey(input.officeSeat, "office");
-  const billing = input.billing === "yearly" ? "yearly" : "monthly";
 
   // Minutes saved can be negative if the visitor expects Compliar to take longer.
   const minutesSavedPerCert = minutesToday - minutesWith;
@@ -64,19 +64,18 @@ function calcRoi(input = {}) {
   const hoursPerMonth = (certsPerMonth * minutesSavedPerCert) / 60;
   const valuePerMonth = hoursPerMonth * hourlyCost;
 
-  // Subscription for the chosen seat mix. Yearly billing is the yearly price
-  // per seat; its monthly equivalent is that divided by 12.
+  // Subscription for the chosen seat mix, billed monthly per seat.
   const seatLines = [];
   const addSeats = (count, key) => {
     if (count <= 0) return;
     const price = SEAT_PRICES[key];
-    const yearlyCost = billing === "yearly" ? count * price.yearly : count * price.monthly * 12;
+    const yearlyCost = count * price.monthly * 12;
     const existing = seatLines.find((l) => l.seat === key);
     if (existing) {
       existing.count += count;
       existing.yearly += yearlyCost;
     } else {
-      seatLines.push({ seat: key, name: price.name, count, unit: price[billing], yearly: yearlyCost });
+      seatLines.push({ seat: key, name: price.name, count, unit: price.monthly, yearly: yearlyCost });
     }
   };
   addSeats(engineers, engineerSeat);
@@ -86,9 +85,7 @@ function calcRoi(input = {}) {
 
   // Monthly figures are rounded to the penny (hours to 0.01) first; every
   // yearly figure is exactly 12 x the rounded monthly one so the page always
-  // reconciles. subscriptionBilledPerYear is the actual yearly invoice
-  // (ex VAT), which with yearly billing can differ from 12 x the rounded
-  // monthly equivalent by a few pence.
+  // reconciles. Billing is monthly only.
   const hoursM = toPence(hoursPerMonth);
   const valueM = toPence(valuePerMonth);
   const subM = toPence(subscriptionPerMonth);
@@ -109,7 +106,6 @@ function calcRoi(input = {}) {
       currentSpendPerMonth,
       engineerSeat,
       officeSeat,
-      billing,
     },
     minutesSavedPerCert: toPence(minutesSavedPerCert),
     certsPerMonth: toPence(certsPerMonth),
@@ -119,7 +115,6 @@ function calcRoi(input = {}) {
     valuePerYear: times12(valueM),
     subscriptionPerMonth: subM,
     subscriptionPerYear: times12(subM),
-    subscriptionBilledPerYear: toPence(subscriptionPerYear),
     currentSpendPerMonth: spendM,
     currentSpendPerYear: times12(spendM),
     spendDifferencePerMonth: spendDiffM,

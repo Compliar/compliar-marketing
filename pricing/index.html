@@ -54,7 +54,7 @@
     <title>Pricing — Compliar</title>
     <meta
       name="description"
-      content="Lite £35, Office £65 and Design £95 per user per month. Site log book £4 + VAT per site per year, or log book only. All prices plus VAT. Calculate your team price."
+      content="Lite £15, Field £29, Office £65 and Design £95 per user per month. Site log book £4 + VAT per site per year, or log book only. All prices plus VAT. Calculate your team price."
     />
     <link rel="canonical" href="https://compliar.co.uk/pricing/" />
     <meta name="theme-color" content="#1B2430" />
@@ -63,7 +63,7 @@
     <meta property="og:title" content="Pricing — Compliar" />
     <meta
       property="og:description"
-      content="Lite £35, Office £65 and Design £95 per user per month. Site log book £4 + VAT per site per year, or log book only. All prices plus VAT. Calculate your team price."
+      content="Lite £15, Field £29, Office £65 and Design £95 per user per month. Site log book £4 + VAT per site per year, or log book only. All prices plus VAT. Calculate your team price."
     />
     <meta property="og:url" content="https://compliar.co.uk/pricing/" />
     <meta property="og:image" content="https://compliar.co.uk/og.png" />
@@ -81,7 +81,7 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/site.css?v=e36efde3ab3d" />
+    <link rel="stylesheet" href="/site.css?v=e09cb0dfbcbe" />
     <script src="/site.js" defer></script>
     <script src="/cookie-consent.js" defer></script>
     <script src="/demo-form.js" defer></script>
@@ -100,17 +100,30 @@
           "lowPrice": "4.00",
           "highPrice": "95.00",
           "priceCurrency": "GBP",
-          "offerCount": "4",
-          "description": "Plus VAT. Per user per month: Lite £35, Office £65, Design £95. Two months free when paid yearly. Site log book £4 + VAT per site per year, added to any plan or taken on its own with no per-user plan. Book a demo.",
+          "offerCount": "5",
+          "description": "Plus VAT. Per user per month, billed monthly: Lite £15, Field £29, Office £65, Design £95. Site log book £4 + VAT per site per year, added to any plan or taken on its own with no per-user plan. Book a demo.",
           "offers": [
             {
               "@type": "Offer",
               "name": "Lite plan",
               "priceCurrency": "GBP",
-              "price": "35.00",
+              "price": "15.00",
               "priceSpecification": {
                 "@type": "UnitPriceSpecification",
-                "price": "35.00",
+                "price": "15.00",
+                "priceCurrency": "GBP",
+                "unitText": "per user per month",
+                "valueAddedTaxIncluded": false
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "Field plan",
+              "priceCurrency": "GBP",
+              "price": "29.00",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "29.00",
                 "priceCurrency": "GBP",
                 "unitText": "per user per month",
                 "valueAddedTaxIncluded": false
@@ -225,10 +238,10 @@
           <div class="eyebrow">Pricing</div>
           <h1>The right plan for every role.</h1>
           <p>
-            Three plans, one team: Lite for engineers, Office for the office,
-            Design for designers. Mix them however you like. No minimum number
-            of users. Pay yearly for two months free. The site log book is
-            priced separately, per site.
+            Four plans, one team: Lite for certificates and reports, Field for
+            engineers, Office for the whole business, Design for designers. Mix
+            them however you like. No minimum number of users. Billed monthly,
+            per user. The site log book is priced separately, per site.
           </p>
         </div>
       </section>
@@ -236,59 +249,26 @@
         <div class="wrap">
           <div class="pricing-toolbar">
             <div>
-              <h2>Choose how you pay.</h2>
+              <h2>Choose a plan for each person.</h2>
               <p>
                 Book a demo and we will talk you through the right plan for your
                 team.
               </p>
             </div>
-            <fieldset class="billing-switch" hidden>
-              <legend class="sr-only">Billing frequency</legend>
-              <label
-                ><input
-                  type="radio"
-                  name="billing"
-                  value="monthly"
-                  checked
-                />Pay monthly</label
-              >
-              <label
-                ><input type="radio" name="billing" value="yearly" />Pay yearly
-                <span>2 months free</span></label
-              >
-            </fieldset>
           </div>
-          <p
-            id="billing-status"
-            class="billing-status"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          >
+          <p class="billing-status">
             Prices per user, billed monthly. All prices exclude VAT.
           </p>
-          <div class="price-grid">
+          <div class="price-grid price-grid-four">
             <div class="price-card">
               <div class="price-name">Lite</div>
               <div class="price-for">
-                For engineers and small businesses: everything you need to do
-                the job, record it and send the certificate.
+                For people who issue certificates and keep the records: the essentials, kept simple.
               </div>
-              <div class="plan-price" data-monthly="35">
+              <div class="plan-price">
                 <div class="price-cta-line">
-                  <s class="plan-original" hidden
-                    ><span class="sr-only"
-                      >Cost over a year with monthly billing: </span
-                    >£420</s
-                  >
-                  <span class="plan-amount">£35</span
+                  <span class="plan-amount">£15</span
                   ><span class="plan-period"> + VAT /user/month</span>
-                </div>
-                <div class="price-cta-sub">
-                  or £350 + VAT per user, billed yearly
-                </div>
-                <div class="plan-saving" hidden>
-                  Save £70 a year (2 months free)
                 </div>
               </div>
               <ul class="price-list">
@@ -301,7 +281,29 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     /></svg
-                  >Calendar and jobs
+                  >Certificates for every discipline we support, across fire, security and electrical
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >Reports: site compliance status and data quality
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >Calendar and scheduling
                 </li>
                 <li>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -323,7 +325,7 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     /></svg
-                  >Asset checks and visit recording on site
+                  >Jobs
                 </li>
                 <li>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -334,8 +336,83 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     /></svg
-                  >Certificates for every discipline we support, across fire,
-                  security and electrical
+                  >A basic service plan: site, system, frequency, next due and required forms
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >The customer portal
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >Site log book: view it and add entries
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >Import and export your data (CSV or Excel)
+                </li>
+              </ul>
+              <a
+                class="btn btn-ghost-on-cream plan-cta"
+                href="/contact/?subject=Demo+request"
+                data-demo-open
+                aria-label="Book a demo to explore Lite"
+                >Book a demo</a
+              >
+            </div>
+            <div class="price-card">
+              <div class="price-name">Field</div>
+              <div class="price-for">
+                For engineers and small businesses: runs the engineer’s day, from quote to certificate.
+              </div>
+              <div class="plan-price">
+                <div class="price-cta-line">
+                  <span class="plan-amount">£29</span
+                  ><span class="plan-period"> + VAT /user/month</span>
+                </div>
+              </div>
+              <ul class="price-list">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >Everything in Lite
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >Asset checks and visit recording on site
                 </li>
                 <li>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -368,8 +445,7 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     /></svg
-                  >Reports: site status, data quality, SLA and technician
-                  activity
+                  >Reports: SLA and technician activity
                 </li>
                 <li>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -380,7 +456,18 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     /></svg
-                  >Timesheets
+                  >Timesheets and leave
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >Log book tools: QR stickers, alerts and PDF export
                 </li>
                 <li>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -393,47 +480,25 @@
                     /></svg
                   >The field app on a phone
                 </li>
-                <li>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M4 12l5 5L20 6"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg
-                  >Import and export your data (CSV or Excel)
-                </li>
               </ul>
               <a
                 class="btn btn-ghost-on-cream plan-cta"
                 href="/contact/?subject=Demo+request"
                 data-demo-open
-                aria-label="Book a demo to explore Lite"
+                aria-label="Book a demo to explore Field"
                 >Book a demo</a
               >
             </div>
             <div class="price-card price-card-highlight">
               <div class="price-name">Office</div>
               <div class="price-for">
-                For the office: everything in Lite plus the tools that run the
-                business.
+                For the whole business: everything in Field plus the tools that run
+                the office.
               </div>
-              <div class="plan-price" data-monthly="65">
+              <div class="plan-price">
                 <div class="price-cta-line">
-                  <s class="plan-original" hidden
-                    ><span class="sr-only"
-                      >Cost over a year with monthly billing: </span
-                    >£780</s
-                  >
                   <span class="plan-amount">£65</span
                   ><span class="plan-period"> + VAT /user/month</span>
-                </div>
-                <div class="price-cta-sub">
-                  or £650 + VAT per user, billed yearly
-                </div>
-                <div class="plan-saving" hidden>
-                  Save £130 a year (2 months free)
                 </div>
               </div>
               <ul class="price-list">
@@ -446,7 +511,7 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     /></svg
-                  >Everything in Lite
+                  >Everything in Field
                 </li>
                 <li>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -563,21 +628,10 @@
                 take-offs and the Design editor for zone plans, as-fitted
                 drawings, cable runs and schematics.
               </div>
-              <div class="plan-price" data-monthly="95">
+              <div class="plan-price">
                 <div class="price-cta-line">
-                  <s class="plan-original" hidden
-                    ><span class="sr-only"
-                      >Cost over a year with monthly billing: </span
-                    >£1,140</s
-                  >
                   <span class="plan-amount">£95</span
                   ><span class="plan-period"> + VAT /user/month</span>
-                </div>
-                <div class="price-cta-sub">
-                  or £950 + VAT per user, billed yearly
-                </div>
-                <div class="plan-saving" hidden>
-                  Save £190 a year (2 months free)
                 </div>
               </div>
               <ul class="price-list">
@@ -820,7 +874,7 @@
               <p>
                 Onboarding is hands-on help to get you set up and working in
                 Compliar. It is open to everyone, whatever plan you choose and
-                however many users you have, including a single Lite user. You
+                however many users you have, including a single user. You
                 don't need any experience with this kind of software. It is
                 separate from the prices. Onboarding fees start from £195. Every
                 onboarding is quoted individually, so the price is fair for your
@@ -859,9 +913,9 @@
           <div class="seat-calc" id="seatCalc" aria-label="Work out your price">
             <h2>Build your team’s plan.</h2>
             <p class="estimator-intro">
-              Mix plans across your team: engineers on Lite, the office on
-              Office, a designer on Design. Totals cover user plans only and
-              exclude VAT. The site log book is £4 + VAT per site per year on
+              Mix plans across your team: Lite for certificates and reports,
+              engineers on Field, the office on Office, a designer on Design.
+              Totals cover user plans only and exclude VAT. The site log book is £4 + VAT per site per year on
               top.
             </p>
             <noscript
@@ -877,8 +931,17 @@
                   inputmode="numeric"
                   min="0"
                   max="500"
+                  value="0"
+                  data-price="15"
+              /></label>
+              <label
+                >Field plans<input
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="500"
                   value="5"
-                  data-price="35"
+                  data-price="29"
               /></label>
               <label
                 >Office plans<input
@@ -906,16 +969,12 @@
               aria-atomic="true"
             >
               <div>
-                <span class="big" id="scMain">£400</span>
+                <span class="big" id="scMain">£370</span>
                 <span id="scMainLabel">+ VAT a month</span>
               </div>
-              <div id="scAlt">
-                or <strong id="scAltAmount">£4,000</strong> + VAT a year, paid
-                yearly (two months free)
-              </div>
               <p id="scNote">
-                Paying yearly costs £4,000 + VAT a year (£333.33 a month),
-                saving £800 a year against monthly billing.
+                Billed monthly, plus VAT. Each user is charged the price of
+                their own plan.
               </p>
             </div>
           </div>
@@ -931,12 +990,10 @@
           </div>
           <p class="price-note">
             <strong
-              >From as little as £1 a day (Lite, billed yearly, plus
-              VAT).</strong
+              >From as little as £1 a day (Field is £29 + VAT a month).</strong
             >
-            A Lite plan paid yearly is £350 + VAT. Yearly totals compare twelve
-            months at the monthly price with the yearly price, and user totals
-            are the prices above multiplied by the number of users.
+            Totals are the prices above multiplied by the number of users, billed
+            monthly.
           </p>
           <p class="price-note">
             There is no contract and you are free to leave. Cancel from the
