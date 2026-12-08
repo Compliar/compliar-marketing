@@ -1,0 +1,159 @@
+/* Records scorecard (/records-scorecard/). Uses the colour variables from site.css. */
+.sc-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.sc-form {
+  display: grid;
+  gap: 14px;
+}
+.sc-q {
+  margin: 0;
+  padding: 18px 20px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.sc-q legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.sc-num {
+  color: var(--orange-deep);
+  margin-right: 4px;
+}
+.sc-options {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.sc-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 8px;
+  border: 1px solid #d5d9df;
+  border-radius: 10px;
+  background: var(--cream);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.sc-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.sc-option:has(input:checked) {
+  border-color: var(--orange-deep);
+  background: var(--orange-tint);
+  box-shadow: inset 0 0 0 1px var(--orange-deep);
+}
+.sc-option:has(input:focus-visible) {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.sc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+.sc-progress {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.sc-result {
+  margin-top: 28px;
+  padding: 28px 24px;
+  border-radius: 18px;
+  background: var(--navy);
+  color: #fff;
+}
+.sc-result:focus {
+  outline: none;
+}
+.sc-score {
+  color: var(--orange);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+.sc-result h2 {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  margin-bottom: 10px;
+}
+.sc-result h3 {
+  font-size: 1.05rem;
+  margin: 26px 0 12px;
+}
+.sc-summary {
+  color: #e7ebf0;
+}
+.sc-gaps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.sc-gaps li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-on-navy);
+  border-radius: 12px;
+  background: var(--navy-2);
+  line-height: 1.5;
+}
+.sc-answer {
+  color: var(--orange);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.sc-closes {
+  color: #d5dbe3;
+  font-size: 0.95rem;
+}
+.sc-fine {
+  margin-top: 16px;
+  color: var(--muted-on-navy);
+  font-size: 0.82rem;
+}
+.sc-contact {
+  margin-top: 26px;
+  padding: 22px 20px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+.sc-contact h3 {
+  margin-top: 0;
+}
+.sc-contact > p {
+  margin-bottom: 16px;
+}
+.sc-contact-form .btn {
+  margin-top: 14px;
+}
+.sc-contact-form .fine {
+  margin-top: 12px;
+}
+@media (max-width: 480px) {
+  .sc-q {
+    padding: 16px 14px;
+  }
+  .sc-result {
+    padding: 24px 16px;
+  }
+}
