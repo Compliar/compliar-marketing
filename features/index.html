@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -81,7 +81,7 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/site.css?v=e09cb0dfbcbe" />
+    <link rel="stylesheet" href="/site.css?v=f7ccd647fa08" />
     <script src="/site.js" defer></script>
     <script src="/cookie-consent.js" defer></script>
     <script src="/demo-form.js" defer></script>
@@ -91,6 +91,20 @@
       property="og:image:alt"
       content="Compliar — management software for electrical, fire protection and life safety, and security contractors"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Features — Compliar",
+        "url": "https://compliar.co.uk/features/",
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Compliar",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web browser"
+        }
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -152,10 +166,9 @@
           <div class="eyebrow">Features</div>
           <h1>From first enquiry to final handover.</h1>
           <p>
-            Full fire protection and life safety, security and electrical
-            workflows. Design and price the work, carry out FRAs, prepare RAMS,
-            then install, test and commission. Bring certificates, reports,
-            maintenance and QR fire log books together.
+            Design, price, install, test and commission fire, security and
+            electrical work. Certificates, RAMS, maintenance and QR log books
+            stay with the job.
           </p>
         </div>
       </section>
@@ -166,93 +179,38 @@
             Real screens from Compliar, using example customers and sites. Tap
             any screen to see it full size.
           </p>
-          <div class="screens-desktop">
-            <figure>
+          <div class="screens-phone screens-phone-lead">
+            <figure class="phone-device">
               <a
                 class="shot"
-                href="/assets/screens/desk-today.webp"
+                href="/assets/screens/field-11-asset-tests.webp"
                 aria-label="Open full size"
                 ><img
-                  src="/assets/screens/desk-today.webp"
-                  width="1600"
-                  height="653"
+                  src="/assets/screens/crop-field-tests.webp"
+                  width="750"
+                  height="1180"
                   loading="lazy"
-                  alt="The Compliar home screen showing site alerts, overdue invoices, quotes awaiting a reply, open defects and today’s jobs."
+                  alt="Field app on a phone showing Pass, Fail and No test buttons for an emergency lighting exit sign."
                   decoding="async"
-              /></a>
-              <figcaption>
-                Home: what needs action today, at a glance.
-              </figcaption>
+              /><span class="shot-enlarge">Tap to enlarge</span></a>
+              <figcaption>On site: Pass, Fail or No test.</figcaption>
             </figure>
-            <figure>
-              <a
-                class="shot"
-                href="/assets/screens/desk-07-quotes.webp"
-                aria-label="Open full size"
-                ><img
-                  src="/assets/screens/desk-07-quotes.webp"
-                  width="1600"
-                  height="653"
-                  loading="lazy"
-                  alt="The Quotes list with quote numbers, customers, sites, dates and statuses."
-                  decoding="async"
-              /></a>
-              <figcaption>
-                Quotes and tenders, with every status in one list.
-              </figcaption>
-            </figure>
-            <figure>
-              <a
-                class="shot"
-                href="/assets/screens/desk-03-design-editor.webp"
-                aria-label="Open full size"
-                ><img
-                  src="/assets/screens/desk-03-design-editor.webp"
-                  width="1600"
-                  height="1000"
-                  loading="lazy"
-                  alt="The design editor showing an as-fitted fire alarm floor plan with device symbols, addresses and a drawing key."
-                  decoding="async"
-              /></a>
-              <figcaption>
-                Design: as-fitted drawings with a live symbol key.
-              </figcaption>
-            </figure>
-            <figure>
-              <a
-                class="shot"
-                href="/assets/screens/desk-08-invoicing.webp"
-                aria-label="Open full size"
-                ><img
-                  src="/assets/screens/desk-08-invoicing.webp"
-                  width="1600"
-                  height="653"
-                  loading="lazy"
-                  alt="The Invoicing screen with totals to raise, send and chase, filters, and completed jobs ready to invoice."
-                  decoding="async"
-              /></a>
-              <figcaption>
-                Invoicing: everything to raise, send and chase in one place.
-              </figcaption>
-            </figure>
-          </div>
-          <div class="screens-phone">
-            <figure>
+            <figure class="phone-device">
               <a
                 class="shot"
                 href="/assets/screens/field-02-tasks.webp"
                 aria-label="Open full size"
                 ><img
-                  src="/assets/screens/field-02-tasks.webp"
+                  src="/assets/screens/crop-field-jobs.webp"
                   width="960"
-                  height="1634"
+                  height="1280"
                   loading="lazy"
                   alt="Field view on a phone showing a list of jobs with job numbers, sites and status tags."
                   decoding="async"
-              /></a>
+              /><span class="shot-enlarge">Tap to enlarge</span></a>
               <figcaption>Field view: the jobs for the day.</figcaption>
             </figure>
-            <figure>
+            <figure class="phone-device">
               <a
                 class="shot"
                 href="/assets/screens/field-05-site.webp"
@@ -264,29 +222,12 @@
                   loading="lazy"
                   alt="Field view on a phone showing a site’s address, access hours, access notes and equipment tabs."
                   decoding="async"
-              /></a>
+              /><span class="shot-enlarge">Tap to enlarge</span></a>
               <figcaption>
                 Site details: access, notes and equipment.
               </figcaption>
             </figure>
-            <figure>
-              <a
-                class="shot"
-                href="/assets/screens/field-06-logbook-qr.webp"
-                aria-label="Open full size"
-                ><img
-                  src="/assets/screens/field-06-logbook-qr.webp"
-                  width="960"
-                  height="1634"
-                  loading="lazy"
-                  alt="A site log book on a phone with buttons to view, print and download the QR sticker, a panel sticker and the weekly fire alarm test entries."
-                  decoding="async"
-              /></a>
-              <figcaption>
-                Log book: QR stickers and weekly test records.
-              </figcaption>
-            </figure>
-            <figure>
+            <figure class="phone-device">
               <a
                 class="shot"
                 href="/assets/screens/field-07-rams.webp"
@@ -298,8 +239,94 @@
                   loading="lazy"
                   alt="A RAMS document on a phone for the engineer to read and sign, showing the scope of works and emergency contact."
                   decoding="async"
-              /></a>
+              /><span class="shot-enlarge">Tap to enlarge</span></a>
               <figcaption>RAMS: read and sign on the phone.</figcaption>
+            </figure>
+          </div>
+          <div class="screens-desktop screens-laptop">
+            <figure class="laptop-frame laptop-on-light">
+              <div class="device-bar" aria-hidden="true">
+                <i></i><i></i><i></i><span>Home</span>
+              </div>
+              <a
+                class="shot"
+                href="/assets/screens/desk-today.webp"
+                aria-label="Open full size"
+                ><img
+                  src="/assets/screens/crop-today.webp"
+                  width="1600"
+                  height="583"
+                  loading="lazy"
+                  alt="The Compliar home screen showing site alerts, overdue invoices, quotes awaiting a reply, open defects and today’s jobs."
+                  decoding="async"
+              /><span class="shot-enlarge">Tap to enlarge</span></a>
+              <div class="laptop-base" aria-hidden="true"></div>
+              <figcaption>
+                Home: what needs action today, at a glance.
+              </figcaption>
+            </figure>
+            <figure class="laptop-frame laptop-on-light">
+              <div class="device-bar" aria-hidden="true">
+                <i></i><i></i><i></i><span>Quotes</span>
+              </div>
+              <a
+                class="shot"
+                href="/assets/screens/desk-07-quotes.webp"
+                aria-label="Open full size"
+                ><img
+                  src="/assets/screens/crop-quotes-list.webp"
+                  width="1600"
+                  height="620"
+                  loading="lazy"
+                  alt="The Quotes list with quote numbers, customers, sites, dates and statuses."
+                  decoding="async"
+              /><span class="shot-enlarge">Tap to enlarge</span></a>
+              <div class="laptop-base" aria-hidden="true"></div>
+              <figcaption>
+                Quotes and tenders, with every status in one list.
+              </figcaption>
+            </figure>
+            <figure class="laptop-frame laptop-on-light">
+              <div class="device-bar" aria-hidden="true">
+                <i></i><i></i><i></i><span>Design</span>
+              </div>
+              <a
+                class="shot"
+                href="/assets/screens/desk-03-design-editor.webp"
+                aria-label="Open full size"
+                ><img
+                  src="/assets/screens/crop-design.webp"
+                  width="1350"
+                  height="910"
+                  loading="lazy"
+                  alt="The design editor showing an as-fitted fire alarm floor plan with device symbols, addresses and a drawing key."
+                  decoding="async"
+              /><span class="shot-enlarge">Tap to enlarge</span></a>
+              <div class="laptop-base" aria-hidden="true"></div>
+              <figcaption>
+                Design: as-fitted drawings with a live symbol key.
+              </figcaption>
+            </figure>
+            <figure class="laptop-frame laptop-on-light">
+              <div class="device-bar" aria-hidden="true">
+                <i></i><i></i><i></i><span>Invoicing</span>
+              </div>
+              <a
+                class="shot"
+                href="/assets/screens/desk-08-invoicing.webp"
+                aria-label="Open full size"
+                ><img
+                  src="/assets/screens/crop-invoicing.webp"
+                  width="1600"
+                  height="560"
+                  loading="lazy"
+                  alt="The Invoicing screen with totals to raise, send and chase, filters, and completed jobs ready to invoice."
+                  decoding="async"
+              /><span class="shot-enlarge">Tap to enlarge</span></a>
+              <div class="laptop-base" aria-hidden="true"></div>
+              <figcaption>
+                Invoicing: everything to raise, send and chase in one place.
+              </figcaption>
             </figure>
           </div>
         </div>
@@ -318,6 +345,13 @@
           </div>
           <div class="coverage-grid">
             <article class="coverage-card" id="fire-safety">
+              <span class="trade-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2"/>
+                  <path d="M24 6v5M24 37v5M6 24h5M37 24h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
               <span class="feat-tag">Fire protection and life safety</span>
               <h3>From risk assessment to ongoing protection.</h3>
               <ul>
@@ -356,6 +390,13 @@
               >
             </article>
             <article class="coverage-card" id="security">
+              <span class="trade-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="7" y="16" width="22" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M29 21l12-5v16l-12-5v-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="16" cy="24" r="3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </span>
               <span class="feat-tag">Security</span>
               <h3>Every system. From design to service.</h3>
               <ul>
@@ -378,6 +419,13 @@
               >
             </article>
             <article class="coverage-card" id="electrical">
+              <span class="trade-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="8" y="12" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16 20h16M16 28h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="32" cy="28" r="2.5" fill="currentColor"/>
+                </svg>
+              </span>
               <span class="feat-tag">Electrical</span>
               <h3>Full installations. Every test recorded.</h3>
               <ul>
@@ -958,10 +1006,9 @@
               <span class="feat-tag">Xero and QuickBooks integration</span>
               <h2>Invoices linked with Xero and QuickBooks</h2>
               <p>
-                Compliar links with Xero in both directions, and with QuickBooks
-                Online, so you don't type invoices in twice. Raising and
-                sending invoices with Xero or QuickBooks starts on a Field
-                plan.
+                Compliar links with Xero in both directions, so you don't type
+                invoices in twice. A QuickBooks Online link is coming soon.
+                Raising and sending invoices starts on a Field plan.
               </p>
               <details>
                 <summary>What’s included</summary>
@@ -1030,9 +1077,9 @@
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       /></svg
-                    >QuickBooks Online (UK) works too: invoices are created
-                    there with UK VAT codes mapped, and credit notes go across
-                    as credit memos
+                    >QuickBooks Online (UK) is coming soon: invoices will be
+                    created there with UK VAT codes mapped, and credit notes
+                    will go across as credit memos
                   </li>
                 </ul>
               </details>

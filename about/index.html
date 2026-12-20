@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -81,7 +81,7 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/site.css?v=e09cb0dfbcbe" />
+    <link rel="stylesheet" href="/site.css?v=f7ccd647fa08" />
     <script src="/site.js" defer></script>
     <script src="/cookie-consent.js" defer></script>
     <script src="/demo-form.js" defer></script>
@@ -90,6 +90,20 @@
       property="og:image:alt"
       content="Compliar — management software for electrical, fire protection and life safety, and security contractors"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "About Compliar",
+        "url": "https://compliar.co.uk/about/",
+        "mainEntity": {
+          "@type": "Organization",
+          "name": "Compliar",
+          "url": "https://compliar.co.uk/",
+          "founder": { "@type": "Person", "name": "Keiran Sandham", "jobTitle": "Founder" }
+        }
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -151,9 +165,55 @@
           <div class="eyebrow">About Compliar</div>
           <h1>Built in the trade.<br />Shaped by real work.</h1>
           <p>
-            Twenty years in electrical, fire and security. One clear idea: the
-            software should fit the way you work.
+            Twenty years in electrical, fire and security. Built by someone in
+            the trade, not a tech company, for small and medium contractors.
           </p>
+        </div>
+      </section>
+      <section class="band about-screens" aria-labelledby="about-screens-title">
+        <div class="wrap">
+          <h2 id="about-screens-title">The same job, in the office and on site.</h2>
+          <p class="screens-lead">
+            Sample screens from Compliar. Tap a screen to see it full size.
+          </p>
+          <div class="about-device-row">
+            <figure class="laptop-frame laptop-on-light">
+              <div class="device-bar" aria-hidden="true">
+                <i></i><i></i><i></i><span>Quotes</span>
+              </div>
+              <a
+                class="shot"
+                href="/assets/screens/desk-quotes-tenders.webp"
+                aria-label="Open the quotes screen full size"
+              >
+                <img
+                  src="/assets/screens/crop-quotes.webp"
+                  width="1600"
+                  height="620"
+                  alt="Compliar Quotes list on sample data"
+                  decoding="async"
+                />
+                <span class="shot-enlarge">Tap to enlarge</span>
+              </a>
+              <div class="laptop-base" aria-hidden="true"></div>
+            </figure>
+            <figure class="phone-device">
+              <a
+                class="shot"
+                href="/assets/screens/field-11-asset-tests.webp"
+                aria-label="Open the field test screen full size"
+              >
+                <img
+                  src="/assets/screens/crop-field-tests.webp"
+                  width="750"
+                  height="1180"
+                  alt="Compliar field app showing Pass, Fail and No test"
+                  decoding="async"
+                />
+                <span class="shot-enlarge">Tap to enlarge</span>
+              </a>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="band">
@@ -161,93 +221,65 @@
           <div class="prose">
             <h2>Meet Keiran Sandham.</h2>
             <p>
-              I’m Keiran Sandham, founder of Compliar. I have worked in the
-              electrical, fire and security industry for 20 years, progressing
-              from an apprenticeship into management. That journey has given me
-              experience of both carrying out the work and taking responsibility
-              for the team delivering it.
+              I’m Keiran Sandham, founder of Compliar. I have worked in
+              electrical, fire and security for 20 years, from apprenticeship
+              into management: first doing the work, then running the team that
+              delivers it.
             </p>
             <h2 class="about-subheading">
               Responsibility for the whole operation.
             </h2>
             <p>
-              Today, I remain hands-on in the industry and oversee the full
-              day-to-day operations of my team. My responsibilities include
-              managing people, pricing jobs, design work and accreditation
-              audits, alongside keeping jobs and projects moving through to
-              completion.
+              I still work in the trade and run the day-to-day operation:
+              people, pricing, design, accreditation audits, and getting jobs
+              through to completion.
             </p>
-            <p>
-              This gives me a practical understanding of how the different parts
-              of a business depend on one another. Decisions made when a job is
-              priced affect how it is planned, delivered, documented and
-              ultimately signed off. The software supporting that work needs to
-              keep those stages connected.
-            </p>
+            <ul class="about-points">
+              <li>A price affects how the job is planned, delivered, documented and signed off.</li>
+              <li>The software has to keep those stages connected.</li>
+            </ul>
             <h2 class="about-subheading">Why I built Compliar.</h2>
             <p>
-              Over the years, I have used many different software packages and
-              apps. I never found a single system that captured everything I
-              needed for a job or project, from the first enquiry through to
-              final handover.
+              I never found one system that held the whole job, from the first
+              enquiry through to handover.
             </p>
+            <ul class="about-points">
+              <li>Scope, design, schedule, costs, site records and certificates belong in one picture.</li>
+              <li>When they sit in separate systems, keeping them complete becomes another job.</li>
+            </ul>
             <p>
-              For someone responsible for operations, having a clear view of the
-              whole job matters. The scope, design, schedule, costs, site
-              records and certificates all contribute to that picture. When
-              information is spread across separate systems, keeping it complete
-              and up to date becomes another task to manage.
-            </p>
-            <p>
-              I built Compliar to bring that work together. Its approach
-              connects enquiries, design, quoting, projects, scheduling, site
-              records, certification, job costing and handover, informed by the
-              responsibilities I continue to handle in the trade.
+              I built Compliar to bring that work together: enquiries, design,
+              quoting, projects, scheduling, site records, certification, job
+              costing and handover.
             </p>
             <h2 class="about-subheading">The work it comes from.</h2>
             <p>
-              I still do the work Compliar is built for, so the app is shaped by
-              the details that only show up on site. I know the difference
-              between interrogating an addressable loop and walking a
-              conventional zone, and why the certificate has to record a result
-              per device rather than one tick for the panel. I know that the
-              standby battery calculation only means something if the quiescent
-              and alarm currents were measured, not copied from the design. I
-              know what commissioning across fire detection and alarm, emergency
-              lighting, intruder and access control on the same building
-              actually involves, and how much of it is the interfaces between
-              them: the door that must release on a fire signal, the lift that
-              must ground, the ARC that must receive both fire and fault.
+              I still do the work Compliar is built for, so the app follows the
+              details that only show up on site.
             </p>
+            <ul class="about-points">
+              <li>An addressable loop is not the same as a conventional zone, and the certificate needs a result per device.</li>
+              <li>A standby battery calculation only means something if the quiescent and alarm currents were measured.</li>
+              <li>Commissioning fire, emergency lighting, intruder and access on one building is mostly the interfaces: the door that must release, the lift that must ground, the ARC that must receive fire and fault.</li>
+            </ul>
             <p>
-              That is why Compliar records readings with their limits shown,
-              keeps separate checks separate, holds every device as an asset
-              with its own history, and keeps the engineer working when the
-              plant room has no signal. It is also why the templates stay
+              That is why Compliar records readings with their limits, holds
+              every device as an asset with its own history, and keeps the
+              engineer working when the plant room has no signal. Templates stay
               simple: a certificate is for the engineer to complete and the
-              customer to read, not a form with a hundred toggles.
+              customer to read.
             </p>
             <h2 class="about-subheading">
               A practical foundation for running a business.
             </h2>
             <p>
-              I understand how important the right tools are, whether you are
-              running a one-person business or managing a company with hundreds
-              of staff. You need to know what has been agreed, what the work
-              will cost, who is responsible and what remains to be completed.
+              Whether you work alone or run a larger team, you need to know what
+              was agreed, what it will cost, who is responsible and what is left
+              to do.
             </p>
             <p>
-              For someone working alone, that means keeping control of the work
-              and its records. For a larger organisation, it also means helping
-              the office, managers and people on site work from consistent
-              information.
-            </p>
-            <p>
-              My aim with Compliar is straightforward: reduce the time spent
-              piecing information together and maintain a clear record from the
-              first price to the final sign-off. The software continues to
-              develop, shaped by my ongoing work in the industry and the
-              practical needs of the businesses it is being built for.
+              My aim is straightforward: less time piecing information together,
+              and a clear record from the first price to the final sign-off.
             </p>
             <p><a href="/contact/">Talk through your workflow ↗</a></p>
           </div>
@@ -327,8 +359,7 @@
             <div class="eyebrow">Connected accounts</div>
             <h2>Links with Xero and QuickBooks</h2>
             <p>
-              Compliar links with Xero and QuickBooks Online, so invoices don't
-              have to be typed in twice.
+              Compliar links with Xero, so invoices don't have to be typed in twice. A QuickBooks Online link is coming soon.
             </p>
           </div>
           <div class="roadmap-grid">
@@ -342,12 +373,12 @@
               </p>
             </div>
             <div class="roadmap-card">
-              <span class="roadmap-badge">Available now</span>
+              <span class="roadmap-badge">Coming soon</span>
               <h4>QuickBooks Online link</h4>
               <p>
-                Invoices you send from Compliar are created in QuickBooks Online
-                with UK VAT codes mapped, and credit notes go across as credit
-                memos. Connect it from Settings.
+                Coming soon: invoices you send from Compliar will be created in
+                QuickBooks Online with UK VAT codes mapped, and credit notes
+                will go across as credit memos.
               </p>
             </div>
           </div>
@@ -359,7 +390,8 @@
           <div class="eyebrow">Your next job starts here</div>
           <h2>One app. Every job, start to finish.</h2>
           <p>
-            Book a demo and Keiran will walk through Compliar on a demo account. There is no contract.
+            Book a demo and Keiran will walk through Compliar on a demo account.
+            Every new account includes a 30-day free trial. There is no contract.
           </p>
           <div class="final-ctas">
             <a

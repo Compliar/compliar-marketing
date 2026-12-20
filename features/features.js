@@ -41,6 +41,7 @@
 (function () {
   var links = document.querySelectorAll(".screens a.shot");
   if (!links.length || typeof HTMLDialogElement !== "function") return;
+  if (document.querySelector("dialog.shot-viewer")) return;
   var d = document.createElement("dialog");
   d.className = "shot-viewer";
   d.innerHTML = '<button type="button" aria-label="Close">\u00d7</button><p></p>';

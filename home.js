@@ -406,7 +406,7 @@
 
   // ---- 6. Screenshot Lightbox on Homepage -----------------------------------
   const shots = document.querySelectorAll("a.shot");
-  if (shots.length && typeof HTMLDialogElement === "function") {
+  if (shots.length && typeof HTMLDialogElement === "function" && !document.querySelector("dialog.shot-viewer")) {
     const d = document.createElement("dialog");
     d.className = "shot-viewer";
     d.innerHTML = '<button type="button" aria-label="Close">\u00d7</button><p></p>';
