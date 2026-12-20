@@ -4187,9 +4187,13 @@ header.nav .sign-in {
   font-size: 0.85rem;
   font-weight: 500;
 }
-header.nav .sign-in:hover {
+header.nav .sign-in:hover,
+header.nav .sign-in:focus-visible {
   color: #fff;
   background: rgba(255, 255, 255, 0.07);
+}
+header.nav .sign-in:focus-visible {
+  outline-offset: 2px;
 }
 header.nav .nav-cta .btn-primary {
   background: #fff;
