@@ -93,3 +93,34 @@ if (menu) {
     if (!entries.some(({ item }) => item.contains(event.target))) closeAll();
   });
 })();
+
+// Screenshot lightbox for pages that do not already provide one.
+(() => {
+  const shots = document.querySelectorAll("a.shot");
+  if (!shots.length || typeof HTMLDialogElement !== "function") return;
+  if (document.querySelector("dialog.shot-viewer")) return;
+  const d = document.createElement("dialog");
+  d.className = "shot-viewer";
+  d.innerHTML = '<button type="button" aria-label="Close">\u00d7</button><p></p>';
+  document.body.appendChild(d);
+  const cap = d.querySelector("p");
+  let img = null;
+  d.addEventListener("click", () => d.close());
+  shots.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const src = a.querySelector("img");
+      const fc =
+        a.closest("figure") &&
+        a.closest("figure").querySelector("figcaption strong, figcaption");
+      if (!img) {
+        img = document.createElement("img");
+        d.insertBefore(img, cap);
+      }
+      img.src = a.getAttribute("href");
+      img.alt = src ? src.alt : "";
+      cap.textContent = fc ? fc.textContent : src ? src.alt : "";
+      d.showModal();
+    });
+  });
+})();
