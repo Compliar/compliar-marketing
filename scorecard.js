@@ -56,7 +56,7 @@ const QUESTIONS = Object.freeze([
     id: "customer-access",
     text: "Can your customers see their own records without ringing you?",
     closes:
-      "Customers scan the site's QR log book or sign in to the customer portal. The portal starts on the Field seat.",
+      "Customers scan the site's QR log book or sign in to the customer portal. The portal is included from the Field plan upwards.",
   },
   {
     id: "software-spend",
