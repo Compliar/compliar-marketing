@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google Consent Mode v2 setup -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      // Default consent to denied for UK GDPR/PECR compliance
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
+      // Re-apply an earlier consent choice before the Google tag loads
+      try {
+        var rawPrefs = localStorage.getItem("compliar_cookie_prefs");
+        if (rawPrefs) {
+          var prefs = JSON.parse(rawPrefs);
+          var adState = prefs.marketing ? "granted" : "denied";
+          var anState = prefs.analytics ? "granted" : "denied";
+          gtag("consent", "update", {
+            ad_storage: adState,
+            ad_user_data: adState,
+            ad_personalization: adState,
+            analytics_storage: anState,
+          });
+        } else if (
+          localStorage.getItem("compliar_cookie_consent") === "granted"
+        ) {
+          gtag("consent", "update", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Google tag (gtag.js) for Compliar -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=AW-18545152858"
+    ></script>
+    <script>
+      gtag("js", new Date());
+      gtag("config", "AW-18545152858");
+    </script>
+    <title>PAT Testing Guide: In-service Inspection and Testing | Compliar</title>
+    <meta
+      name="description"
+      content="PAT testing explained: the IET Code of Practice, 5th Edition, risk-based intervals, and HSE suggested inspection frequencies as guidance."
+    />
+    <link
+      rel="canonical"
+      href="https://compliar.co.uk/pat-testing-guide/"
+    />
+    <meta name="theme-color" content="#1B2430" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2296%22 fill=%22%23192c30%22/%3E%3Cg transform=%22translate(64 64) scale(16)%22%3E%3Cpath d=%22M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z%22 fill=%22%23cf6225%22/%3E%3Cpath d=%22M11 10H18V14H11L10 13V11L11 10Z%22 fill=%22%23e6a98a%22/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Compliar" />
+    <meta
+      property="og:title"
+      content="PAT Testing Guide: In-service Inspection and Testing | Compliar"
+    />
+    <meta
+      property="og:description"
+      content="PAT testing explained: the IET Code of Practice, 5th Edition, risk-based intervals, and HSE suggested inspection frequencies as guidance."
+    />
+    <meta
+      property="og:url"
+      content="https://compliar.co.uk/pat-testing-guide/"
+    />
+    <meta property="og:image" content="https://compliar.co.uk/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Compliar — job management software for fire, security and electrical contractors"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="PAT Testing Guide: In-service Inspection and Testing | Compliar"
+    />
+    <meta
+      name="twitter:description"
+      content="PAT testing explained: the IET Code of Practice, 5th Edition, risk-based intervals, and HSE suggested inspection frequencies as guidance."
+    />
+    <meta name="twitter:image" content="https://compliar.co.uk/og.png" />
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Compliar",
+        "item": "https://compliar.co.uk/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Resources",
+        "item": "https://compliar.co.uk/resources/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "PAT testing guide",
+        "item": "https://compliar.co.uk/pat-testing-guide/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "PAT testing: in-service inspection and testing of electrical equipment",
+    "description": "PAT testing explained: the IET Code of Practice, 5th Edition, risk-based intervals, and HSE suggested inspection frequencies as guidance.",
+    "image": "https://compliar.co.uk/og.png",
+    "inLanguage": "en-GB",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://compliar.co.uk/pat-testing-guide/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Compliar",
+      "url": "https://compliar.co.uk/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Compliar",
+      "url": "https://compliar.co.uk/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is there a fixed interval for PAT testing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. HSE says the frequency depends on the equipment, the environment and previous results. The IET Code of Practice, 5th Edition, removed the old frequency table and expects a risk assessment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which edition of the IET Code of Practice is current?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The 5th Edition, published in 2020. The IET shop still lists that edition. GOV.UK landlord guidance also refers to the 5th Edition."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is PAT testing a legal requirement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The law requires electrical equipment to be maintained to prevent danger. It does not set a PAT label or a fixed test interval. Inspection and testing are a common way to support that maintenance duty."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do social landlords in England have to check appliances?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, where they provide electrical equipment under the tenancy. GOV.UK says that equipment must be checked at least every 5 years."
+        }
+      }
+    ]
+  }
+]
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/site.css?v=e7c1a1e52c21" />
+    <script src="/site.js" defer></script>
+    <script src="/cookie-consent.js" defer></script>
+    <script src="/demo-form.js" defer></script>
+    </head>
+  <body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Compliar home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+              fill="#cf6225"
+            />
+            <path d="M11 10H18V14H11L10 13V11L11 10Z" fill="#e6a98a" />
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-text">Compliar</span>
+            <span class="brand-badge">FIRE · SECURITY · ELECTRICAL</span>
+          </span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="/#trades">Trades</a></li>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="sign-in" href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="/contact/">Book a demo</a>
+        </div>
+
+        <details class="mobile-menu">
+          <summary aria-label="Toggle navigation menu">
+            Menu <span aria-hidden="true">☰</span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <ul>
+              <li><a href="/#trades">Trades</a></li>
+              <li><a href="/features/">Features</a></li>
+              <li><a href="/pricing/">Pricing</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Book a demo</a></li>
+              <li>
+                <a href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-intro">
+        <div class="wrap">
+          <div class="crumbs">
+            <a href="/">Compliar</a><i>/</i><a href="/resources/">Resources</a><i>/</i>PAT testing guide
+          </div>
+          <div class="eyebrow">Electrical · Guide</div>
+          <h1>PAT testing: in-service inspection and testing of electrical equipment</h1>
+          <p>
+            What PAT testing covers, why the current IET Code of Practice does not set a fixed interval, and how HSE suggested frequencies can be used as guidance.
+          </p>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="prose">
+            <p>
+              <strong>This guide is general information. Check the current standard, the regulations that apply to the premises, and a competent person for the job in front of you.</strong>
+              Last reviewed 22 December 2026.
+            </p>
+
+            <h2>What PAT testing is</h2>
+            <p>
+              PAT testing is the everyday name for in-service inspection and
+              testing of electrical equipment. It covers equipment in use, such
+              as appliances, leads and similar items. It does not replace
+              inspection of the fixed installation, which is covered on the
+              <a href="/eicr-intervals-codes-guide/">EICR guide</a>.
+            </p>
+            <p>
+              The IET Code of Practice for In-service Inspection and Testing of
+              Electrical Equipment is the usual technical reference. The IET
+              shop still lists the 5th Edition, published in 2020, as the
+              current edition. GOV.UK landlord guidance also points to that
+              5th Edition for checks of electrical equipment.
+            </p>
+            <h2>The legal duty</h2>
+            <p>
+              In workplaces, the Electricity at Work Regulations 1989 require
+              systems to be maintained so as to prevent danger, so far as is
+              reasonably practicable. HSE says the law requires electrical
+              equipment to be maintained to prevent danger, and that the type
+              and frequency of user checks, inspections and testing depend on
+              the equipment, the environment and the results of previous
+              checks. There is no single legal PAT interval.
+            </p>
+            <h2>How often to inspect and test</h2>
+            <p>
+              The author of the 5th Edition wrote in IET Wiring Matters that
+              the frequency table in the 4th Edition, Table 7.1, was removed
+              and not replaced. Intervals now come from a risk assessment. The
+              factors the IET lists include the environment, the users, the
+              equipment construction and type, how often it is used, how it is
+              installed, previous records, and the expected in-service life.
+            </p>
+            <p>
+              HSE still publishes suggested initial intervals on its page on
+              work using electrically powered equipment. HSE says these are
+              suggested initial intervals, that a combined inspection and test
+              could be a PAT, and that the interval may need to change if
+              equipment may become unsafe before the next inspection. Treat
+              the table as guidance, not as a legal timetable, and check it
+              against the current HSE page and the dutyholder's risk
+              assessment.
+            </p>
+            <div class="tbl-wrap" style="margin-bottom: 16px">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Type of business or equipment</th>
+                    <th>Formal visual inspection</th>
+                    <th>Combined inspection and test</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Equipment hire</th>
+                    <td>Before issue and after return</td>
+                    <td>Before issue</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Construction, 110 V</th>
+                    <td>Monthly</td>
+                    <td>Before first use on site, then 3 monthly</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Construction, 230 V mains</th>
+                    <td>Weekly</td>
+                    <td>Before first use on site, then monthly</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Light industrial</th>
+                    <td>Before initial use, then 6 monthly</td>
+                    <td>6 months to 1 year</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Office IT equipment</th>
+                    <td>1 to 2 years</td>
+                    <td>None if double-insulated, otherwise up to 5 years</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Earthed (Class I) equipment such as kettles</th>
+                    <td>6 months to 1 year</td>
+                    <td>1 to 2 years</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Equipment used by the public, for example in hotels</th>
+                    <td>3 months</td>
+                    <td>1 year</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Cables, plugs and extension leads</th>
+                    <td>1 year</td>
+                    <td>2 years</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              HSE also lists user checks for many of these groups. A user check
+              is not a substitute for a formal inspection by a competent person
+              where the risk assessment calls for one. The full HSE table
+              includes further rows, including heavy industrial use and
+              double-insulated equipment.
+            </p>
+            <h2>What a visit usually includes</h2>
+            <p>
+              HSE says many faults can be found by a simple visual inspection:
+              the plug, the fuse rating where it can be checked, the cable, the
+              outer cover, and signs of overheating. Where the equipment type
+              and the risk assessment call for it, electrical tests follow.
+              Class I equipment relies on a protective earth, so earth
+              continuity is relevant. Class II equipment is double insulated
+              and is generally treated differently. Record the class against
+              the item.
+            </p>
+            <h2>Rented homes in England</h2>
+            <p>
+              Private landlords are not given a general PAT duty by the
+              rented-sector installation rules. Social landlords in England who
+              provide electrical equipment under the tenancy must have that
+              equipment checked by a qualified person at least every 5 years.
+              GOV.UK guidance says the check is a visual inspection or testing,
+              or both, as the qualified person considers necessary. See the
+              <a href="/electrical-landlord-safety-england/">landlord page</a>.
+            </p>
+            <h2>Records</h2>
+            <ul>
+              <li>An asset list for the site, with a description and location for each item.</li>
+              <li>The date, the result, and who carried out the inspection or test.</li>
+              <li>The next due date, set from the risk assessment rather than from a blanket annual habit.</li>
+              <li>Failed items taken out of use and recorded until they are repaired or replaced.</li>
+            </ul>
+            <h2>Sources</h2>
+            <ul>
+              <li><a href="https://shop.theiet.org/code-of-practice-for-in-service-inspection-and-testing-of-electrical-equipment-5th-edition">IET Code of Practice for In-service Inspection and Testing of Electrical Equipment, 5th Edition</a></li>
+              <li><a href="https://electrical.theiet.org/wiring-matters/years/2021/84-march-2021/the-all-new-5th-edition-of-the-iet-code-of-practice-for-in-service-inspection-and-testing-of-electrical-equipment/">IET Wiring Matters: the 5th Edition and the removal of the frequency table</a></li>
+              <li><a href="https://www.hse.gov.uk/electricity/electricequip.htm">HSE: work using electrically powered equipment</a></li>
+              <li><a href="https://www.hse.gov.uk/electricity/maintenance/safety.htm">HSE: maintaining electrical equipment safety</a></li>
+              <li><a href="https://www.legislation.gov.uk/uksi/1989/635/regulation/4">Electricity at Work Regulations 1989, regulation 4</a></li>
+              <li><a href="https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance">GOV.UK rented-sector electrical safety guidance</a></li>
+            </ul>
+
+          </div>
+        </div>
+      </section>
+      <section class="band faq" id="faq">
+        <div class="wrap">
+          <div class="section-head center">
+            <div class="eyebrow">FAQ</div>
+            <h2>Common questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Is there a fixed interval for PAT testing?</summary>
+              <p>
+                No. HSE says the frequency depends on the equipment, the environment and previous results. The IET Code of Practice, 5th Edition, removed the old frequency table and expects a risk assessment.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Which edition of the IET Code of Practice is current?</summary>
+              <p>
+                The 5th Edition, published in 2020. The IET shop still lists that edition. GOV.UK landlord guidance also refers to the 5th Edition.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Is PAT testing a legal requirement?</summary>
+              <p>
+                The law requires electrical equipment to be maintained to prevent danger. It does not set a PAT label or a fixed test interval. Inspection and testing are a common way to support that maintenance duty.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Do social landlords in England have to check appliances?</summary>
+              <p>
+                Yes, where they provide electrical equipment under the tenancy. GOV.UK says that equipment must be checked at least every 5 years.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="prose">
+            <div class="eyebrow" style="color: var(--orange-deep)">
+              In the app
+            </div>
+            <h2>How Compliar helps</h2>
+            <p>
+              Compliar produces electrical certificates, including EICRs, Electrical Installation Certificates, minor works certificates and PAT records, and tracks re-test dates against each site. Every new account includes a 30-day free trial. Plans start from £15 per user per month + VAT, billed monthly only. Book a demo, and if Compliar fits we set up the trial.
+            </p>
+            <p>
+              Compliar keeps the records; competent engineers remain responsible
+              for the work and the certificates.
+            </p>
+            <div class="more-links">
+              <a href="/electrical-testing-and-inspection-guide/">Electrical testing and inspection guide</a>
+              <a href="/eicr-intervals-codes-guide/">EICR explained</a>
+              <a href="/eic-vs-minor-works-certificate/">EIC vs minor works certificate</a>
+              <a href="/electrical-landlord-safety-england/">Landlord electrical safety in England</a>
+              <a href="/eicr-and-electrical-certificate-software/">Electrical certificate software</a>
+              <a href="/pat-testing-software/">PAT testing software</a>
+              <a href="/contact/?subject=Demo+request">Book a demo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="final-cta band">
+        <div class="wrap">
+          <h2>One app. Every job, start to finish.</h2>
+          <p>
+            Book a demo and Keiran will walk through Compliar on a demo account. There is no contract.
+          </p>
+          <div class="final-ctas">
+            <a
+              class="btn btn-primary"
+              href="/contact/?subject=Demo+request"
+              data-demo-open
+              >Book a demo</a
+            ><a class="btn btn-ghost-on-navy" href="/getting-started/"
+              >How getting started works</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <a class="foot-brand" href="/"
+            ><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+                fill="#cf6225"
+              /></svg
+            >Compliar</a
+          >
+          <p class="footer-intro">
+            One app for the whole job, from quote to invoice.<br />Job
+            management software for fire, security and electrical contractors.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h2>Compliar</h2>
+          <ul>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/faqs/">FAQs</a></li>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/switching-to-compliar/">Switching to Compliar</a></li>
+            <li><a href="/compare/">Compare software</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li>
+              <a
+                href="https://app.compliar.co.uk"
+                target="_blank"
+                rel="noopener"
+                aria-label="Sign in to the Compliar app (opens in a new tab)"
+                >Sign in ↗</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Trades</h2>
+          <ul>
+            <li>
+              <a href="/fire-alarm-certificate-software/"
+                >Fire detection and alarm certificates</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-maintenance-software/"
+                >Fire detection and alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-design-software/"
+                >Fire detection and alarm design</a
+              >
+            </li>
+            <li>
+              <a href="/emergency-lighting-certificate-software/"
+                >Emergency lighting certificates</a
+              >
+            </li>
+            <li>
+              <a href="/eicr-and-electrical-certificate-software/"
+                >Electrical certificates</a
+              >
+            </li>
+            <li><a href="/pat-testing-software/">PAT testing</a></li>
+            <li>
+              <a href="/intruder-alarm-maintenance-software/"
+                >Intruder alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/cctv-commissioning-maintenance-software/">CCTV</a>
+            </li>
+            <li>
+              <a href="/access-control-door-entry-software/"
+                >Access control and door entry</a
+              >
+            </li>
+            <li>
+              <a href="/data-centre-critical-site-software/"
+                >Data centres and critical sites</a
+              >
+            </li>
+            <li><a href="/service-report-software/">Service reports</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Log books, tools &amp; guides</h2>
+          <ul>
+            <li>
+              <a href="/fire-log-book-software/">Digital fire log book</a>
+            </li>
+            <li><a href="/log-book/">Log book for property owners</a></li>
+            <li><a href="/fire-log-book-software/#stickers">Stickers</a></li>
+            <li>
+              <a href="/fire-alarm-battery-calculator/"
+                >Fire alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/intruder-alarm-battery-calculator/"
+                >Intruder alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/time-and-cost-calculator/">Time and cost calculator</a>
+            </li>
+            <li><a href="/resources/">Guides and resources</a></li>
+            <li><a href="/sample-documents/">Sample certificates</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Legal &amp; contact</h2>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms &amp; Conditions</a></li>
+            <li>
+              <a href="/privacy/#security">Security &amp; Data Protection</a>
+            </li>
+            <li><a href="/cookies/">Cookies</a></li>
+            <li hidden>
+              <button
+                type="button"
+                class="cookie-settings-link"
+                data-cookie-settings
+              >
+                Cookie settings
+              </button>
+            </li>
+            <li>
+              <a href="mailto:enquiry@compliar.co.uk">enquiry@compliar.co.uk</a>
+            </li>
+            <li><a href="/contact/">Book a demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap foot-bottom">
+        <span>© 2026 COMPLIAR LTD · Built in the UK</span
+        ><span
+          >COMPLIAR LTD is registered in England and Wales, company number
+          17519777, VAT number GB 532 0690 15. Registered office: 11 Wakefield
+          Drive, Endmoor, Kendal, LA8 0BF. ICO registration ZC278853.</span
+        >
+      </div>
+    </footer>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "abdf47c963bb43d086fd6fa762c45059"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>

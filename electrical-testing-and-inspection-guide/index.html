@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google Consent Mode v2 setup -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      // Default consent to denied for UK GDPR/PECR compliance
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
+      // Re-apply an earlier consent choice before the Google tag loads
+      try {
+        var rawPrefs = localStorage.getItem("compliar_cookie_prefs");
+        if (rawPrefs) {
+          var prefs = JSON.parse(rawPrefs);
+          var adState = prefs.marketing ? "granted" : "denied";
+          var anState = prefs.analytics ? "granted" : "denied";
+          gtag("consent", "update", {
+            ad_storage: adState,
+            ad_user_data: adState,
+            ad_personalization: adState,
+            analytics_storage: anState,
+          });
+        } else if (
+          localStorage.getItem("compliar_cookie_consent") === "granted"
+        ) {
+          gtag("consent", "update", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Google tag (gtag.js) for Compliar -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=AW-18545152858"
+    ></script>
+    <script>
+      gtag("js", new Date());
+      gtag("config", "AW-18545152858");
+    </script>
+    <title>Electrical Testing and Inspection Guide | BS 7671 | Compliar</title>
+    <meta
+      name="description"
+      content="Electrical testing and inspection for contractors: BS 7671:2018+A4:2026, and how EICs, minor works certificates, EICRs and PAT records relate."
+    />
+    <link
+      rel="canonical"
+      href="https://compliar.co.uk/electrical-testing-and-inspection-guide/"
+    />
+    <meta name="theme-color" content="#1B2430" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2296%22 fill=%22%23192c30%22/%3E%3Cg transform=%22translate(64 64) scale(16)%22%3E%3Cpath d=%22M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z%22 fill=%22%23cf6225%22/%3E%3Cpath d=%22M11 10H18V14H11L10 13V11L11 10Z%22 fill=%22%23e6a98a%22/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Compliar" />
+    <meta
+      property="og:title"
+      content="Electrical Testing and Inspection Guide | BS 7671 | Compliar"
+    />
+    <meta
+      property="og:description"
+      content="Electrical testing and inspection for contractors: BS 7671:2018+A4:2026, and how EICs, minor works certificates, EICRs and PAT records relate."
+    />
+    <meta
+      property="og:url"
+      content="https://compliar.co.uk/electrical-testing-and-inspection-guide/"
+    />
+    <meta property="og:image" content="https://compliar.co.uk/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Compliar — job management software for fire, security and electrical contractors"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Electrical Testing and Inspection Guide | BS 7671 | Compliar"
+    />
+    <meta
+      name="twitter:description"
+      content="Electrical testing and inspection for contractors: BS 7671:2018+A4:2026, and how EICs, minor works certificates, EICRs and PAT records relate."
+    />
+    <meta name="twitter:image" content="https://compliar.co.uk/og.png" />
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Compliar",
+        "item": "https://compliar.co.uk/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Resources",
+        "item": "https://compliar.co.uk/resources/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Electrical testing and inspection",
+        "item": "https://compliar.co.uk/electrical-testing-and-inspection-guide/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Electrical testing and inspection: BS 7671 and the certificates",
+    "description": "Electrical testing and inspection for contractors: BS 7671:2018+A4:2026, and how EICs, minor works certificates, EICRs and PAT records relate.",
+    "image": "https://compliar.co.uk/og.png",
+    "inLanguage": "en-GB",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://compliar.co.uk/electrical-testing-and-inspection-guide/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Compliar",
+      "url": "https://compliar.co.uk/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Compliar",
+      "url": "https://compliar.co.uk/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which edition of BS 7671 is current?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BS 7671:2018+A4:2026, the 18th Edition including Amendment 4. BSI published Amendment 4 on 15 April 2026. The IET says the transition period for the previous edition ended on 15 October 2026."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between an EIC, a minor works certificate and an EICR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An EIC is for new installations and for work that introduces new circuits or replaces a consumer unit. A minor works certificate is for alterations that do not include a new circuit. An EICR is the report of periodic inspection and testing of an existing installation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does BS 7671 set a fixed EICR interval?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The IET says the interval depends on the installation, its use, maintenance and external influences. Guidance Note 3 gives recommended initial frequencies. Those figures are recommendations unless a regulation or licence sets a maximum."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is PAT testing the same as an EICR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. An EICR covers the fixed installation. PAT testing is in-service inspection and testing of electrical equipment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do landlords in England need an EICR every 5 years?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GOV.UK guidance says landlords covered by the rented-sector regulations in England must have the installation inspected and tested at least every 5 years, or sooner if the report sets an earlier date."
+        }
+      }
+    ]
+  }
+]
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/site.css?v=e7c1a1e52c21" />
+    <script src="/site.js" defer></script>
+    <script src="/cookie-consent.js" defer></script>
+    <script src="/demo-form.js" defer></script>
+    </head>
+  <body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Compliar home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+              fill="#cf6225"
+            />
+            <path d="M11 10H18V14H11L10 13V11L11 10Z" fill="#e6a98a" />
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-text">Compliar</span>
+            <span class="brand-badge">FIRE · SECURITY · ELECTRICAL</span>
+          </span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="/#trades">Trades</a></li>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="sign-in" href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="/contact/">Book a demo</a>
+        </div>
+
+        <details class="mobile-menu">
+          <summary aria-label="Toggle navigation menu">
+            Menu <span aria-hidden="true">☰</span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <ul>
+              <li><a href="/#trades">Trades</a></li>
+              <li><a href="/features/">Features</a></li>
+              <li><a href="/pricing/">Pricing</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Book a demo</a></li>
+              <li>
+                <a href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-intro">
+        <div class="wrap">
+          <div class="crumbs">
+            <a href="/">Compliar</a><i>/</i><a href="/resources/">Resources</a><i>/</i>Electrical testing and inspection
+          </div>
+          <div class="eyebrow">Electrical · Guide</div>
+          <h1>Electrical testing and inspection: BS 7671 and the certificates</h1>
+          <p>
+            How the current Wiring Regulations sit alongside the installation certificates, the condition report and in-service equipment checks, and which document belongs on which job.
+          </p>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="prose">
+            <p>
+              <strong>This guide is general information. Check the current standard, the regulations that apply to the premises, and a competent person for the job in front of you.</strong>
+              Last reviewed 22 December 2026.
+            </p>
+
+            <h2>What this guide covers</h2>
+            <p>
+              Electrical contractors issue different documents for new work,
+              small alterations, periodic inspection of a fixed installation,
+              and in-service checks of equipment. This page sets out how those
+              documents sit together under BS 7671 and the related IET guidance.
+              The detail for each document is on the linked pages.
+            </p>
+            <ul>
+              <li><a href="/eicr-intervals-codes-guide/">EICR explained</a>: condition reports, codes C1, C2, C3 and FI, and inspection intervals.</li>
+              <li><a href="/eic-vs-minor-works-certificate/">EIC vs minor works certificate</a>: when each installation certificate is used.</li>
+              <li><a href="/pat-testing-guide/">PAT testing</a>: in-service inspection and testing of electrical equipment.</li>
+              <li><a href="/electrical-landlord-safety-england/">Landlord electrical safety in England</a>: the rented-sector inspection rules.</li>
+            </ul>
+            <h2>The current Wiring Regulations</h2>
+            <p>
+              BS 7671, the IET Wiring Regulations, is the UK national standard
+              for the design, erection and verification of electrical
+              installations. The IET and BSI co-publish it. The current edition
+              is BS 7671:2018+A4:2026, the 18th Edition including Amendment 4.
+              BSI published Amendment 4 on 15 April 2026. The IET says Amendment
+              4 is now the current edition, and that the transition period for
+              BS 7671:2018+A2:2022 ended on 15 October 2026.
+            </p>
+            <p>
+              The IET lists the main Amendment 4 changes as a new chapter on
+              stationary secondary batteries, a new section on functional
+              earthing and bonding for ICT equipment, a new section on Power
+              over Ethernet, and a major revision of Section 710 Medical
+              Locations, including a schedule for supplementary protective
+              equipotential bonding. Amendment 4 also incorporates Amendment 3.
+              Work designed before the withdrawal date may still be completed
+              to the earlier edition: check the contract and tell the customer
+              which edition applies.
+            </p>
+            <h2>Law and guidance are not the same thing</h2>
+            <p>
+              In workplaces, Regulation 4(2) of the Electricity at Work
+              Regulations 1989 requires electrical systems to be maintained, so
+              far as is reasonably practicable, so as to prevent danger. The
+              regulations do not set a fixed inspection interval. HSE guidance
+              says inspection and, where necessary, testing are part of
+              preventive maintenance, and that the dutyholder judges the
+              frequency.
+            </p>
+            <p>
+              BS 7671 is a British Standard, not an Act of Parliament. Following
+              it is the usual way to show that an installation has been
+              designed, installed and inspected to recognised practice. Some
+              premises have extra legal duties, such as the rented-sector rules
+              in England. Intervals in IET guidance are recommendations unless a
+              regulation or a licence says otherwise.
+            </p>
+            <h2>How the certificates relate</h2>
+            <div class="tbl-wrap" style="margin-bottom: 16px">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>When it is used</th>
+                    <th>What it is not</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Electrical Installation Certificate (EIC)</th>
+                    <td>New installations, work that introduces one or more new circuits, consumer unit or distribution board replacement, or several alterations as an alternative to multiple minor works certificates.</td>
+                    <td>Not used for periodic inspection of an existing installation.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Minor Electrical Installation Works Certificate (MEIWC)</th>
+                    <td>Additions or alterations that do not include a new circuit, such as extra points on an existing circuit, or replacement of accessories or luminaires.</td>
+                    <td>Not for a new circuit, and not for replacing a consumer unit or distribution board.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Electrical Installation Condition Report (EICR)</th>
+                    <td>Periodic inspection and testing of an existing installation, to report whether it is satisfactory for continued use.</td>
+                    <td>Not a certificate of new installation work.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">In-service inspection and testing record</th>
+                    <td>Checks of electrical equipment in use, often called PAT testing, following the IET Code of Practice.</td>
+                    <td>Not a substitute for inspecting the fixed installation.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              The IET publishes model forms for the EIC, MEIWC and EICR for
+              BS 7671:2018+A4:2026. The notes on those forms are the starting
+              point for which document to issue. After remedial work on a rented
+              home in England, GOV.UK guidance says acceptable written
+              confirmation can include a satisfactory EICR, an EIC, a MEIWC or
+              other appropriate electrical certification.
+            </p>
+            <h2>Inspection and testing of the fixed installation</h2>
+            <p>
+              New work is verified before it is put into service, and the EIC or
+              MEIWC records that verification. Later, periodic inspection and
+              testing looks at the condition of the existing installation. The
+              IET's inspection and testing FAQ says the designer recommends the
+              first interval for a new installation, and the competent person
+              who later inspects it recommends the next interval, taking account
+              of the type of installation, its use, maintenance and the
+              conditions it faces.
+            </p>
+            <p>
+              IET Guidance Note 3: Inspection &amp; Testing, 10th Edition, is
+              updated to BS 7671:2018+A4:2026. The IET says it includes
+              recommended initial frequencies of inspection. Those figures are
+              guidance. The
+              <a href="/eicr-intervals-codes-guide/">EICR guide</a> sets out the
+              codes, satisfactory and unsatisfactory outcomes, and typical
+              intervals by premises type.
+            </p>
+            <h2>Equipment in use is a separate job</h2>
+            <p>
+              PAT testing, more accurately in-service inspection and testing of
+              electrical equipment, looks at appliances, leads and similar
+              equipment, not at the fixed wiring. The current IET Code of
+              Practice is the 5th Edition. The
+              <a href="/pat-testing-guide/">PAT testing guide</a> covers how
+              intervals are set. Social landlords in England who provide
+              electrical equipment under the tenancy have a separate checking
+              duty, covered on the
+              <a href="/electrical-landlord-safety-england/">landlord page</a>.
+            </p>
+            <h2>What to keep on the job</h2>
+            <ul>
+              <li>The certificate or report for the work, with schedules of inspection and test results where the form requires them.</li>
+              <li>The edition of BS 7671 used, and any departures.</li>
+              <li>The recommended date of the next inspection, where the document asks for one.</li>
+              <li>Records of remedial work and of equipment checks, kept with the site file.</li>
+            </ul>
+            <h2>Sources</h2>
+            <ul>
+              <li><a href="https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/ensure-you-are-up-to-date-with-bs-7671">IET: ensure you are up to date with BS 7671</a></li>
+              <li><a href="https://knowledge.bsigroup.com/articles/bs-7671-2018-a4-2026-get-the-latest-amendment-to-the-uks-wiring-regulations">BSI: BS 7671:2018+A4:2026</a></li>
+              <li><a href="https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/model-forms/">IET model forms for BS 7671:2018+A4:2026</a></li>
+              <li><a href="https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/faqs/inspection-and-testing-faqs/">IET inspection and testing FAQs</a></li>
+              <li><a href="https://electrical.theiet.org/guidance-and-codes-of-practice/publications-by-category/amendment-42026-to-bs-76712018-iet-wiring-regulations/bs-7671-and-guidance/">IET: Guidance Note 3, 10th Edition</a></li>
+              <li><a href="https://www.legislation.gov.uk/uksi/1989/635/regulation/4">Electricity at Work Regulations 1989, regulation 4</a></li>
+              <li><a href="https://www.hse.gov.uk/pubns/books/hsr25.htm">HSE HSR25: guidance on the Electricity at Work Regulations</a></li>
+            </ul>
+
+          </div>
+        </div>
+      </section>
+      <section class="band faq" id="faq">
+        <div class="wrap">
+          <div class="section-head center">
+            <div class="eyebrow">FAQ</div>
+            <h2>Common questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Which edition of BS 7671 is current?</summary>
+              <p>
+                BS 7671:2018+A4:2026, the 18th Edition including Amendment 4. BSI published Amendment 4 on 15 April 2026. The IET says the transition period for the previous edition ended on 15 October 2026.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the difference between an EIC, a minor works certificate and an EICR?</summary>
+              <p>
+                An EIC is for new installations and for work that introduces new circuits or replaces a consumer unit. A minor works certificate is for alterations that do not include a new circuit. An EICR is the report of periodic inspection and testing of an existing installation.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Does BS 7671 set a fixed EICR interval?</summary>
+              <p>
+                No. The IET says the interval depends on the installation, its use, maintenance and external influences. Guidance Note 3 gives recommended initial frequencies. Those figures are recommendations unless a regulation or licence sets a maximum.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Is PAT testing the same as an EICR?</summary>
+              <p>
+                No. An EICR covers the fixed installation. PAT testing is in-service inspection and testing of electrical equipment.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Do landlords in England need an EICR every 5 years?</summary>
+              <p>
+                GOV.UK guidance says landlords covered by the rented-sector regulations in England must have the installation inspected and tested at least every 5 years, or sooner if the report sets an earlier date.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="prose">
+            <div class="eyebrow" style="color: var(--orange-deep)">
+              In the app
+            </div>
+            <h2>How Compliar helps</h2>
+            <p>
+              Compliar produces electrical certificates, including EICRs, Electrical Installation Certificates, minor works certificates and PAT records, and tracks re-test dates against each site. Every new account includes a 30-day free trial. Plans start from £15 per user per month + VAT, billed monthly only. Book a demo, and if Compliar fits we set up the trial.
+            </p>
+            <p>
+              Compliar keeps the records; competent engineers remain responsible
+              for the work and the certificates.
+            </p>
+            <div class="more-links">
+              <a href="/eicr-intervals-codes-guide/">EICR explained</a>
+              <a href="/eic-vs-minor-works-certificate/">EIC vs minor works certificate</a>
+              <a href="/pat-testing-guide/">PAT testing guide</a>
+              <a href="/electrical-landlord-safety-england/">Landlord electrical safety in England</a>
+              <a href="/eicr-and-electrical-certificate-software/">Electrical certificate software</a>
+              <a href="/pat-testing-software/">PAT testing software</a>
+              <a href="/contact/?subject=Demo+request">Book a demo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="final-cta band">
+        <div class="wrap">
+          <h2>One app. Every job, start to finish.</h2>
+          <p>
+            Book a demo and Keiran will walk through Compliar on a demo account. There is no contract.
+          </p>
+          <div class="final-ctas">
+            <a
+              class="btn btn-primary"
+              href="/contact/?subject=Demo+request"
+              data-demo-open
+              >Book a demo</a
+            ><a class="btn btn-ghost-on-navy" href="/getting-started/"
+              >How getting started works</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <a class="foot-brand" href="/"
+            ><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+                fill="#cf6225"
+              /></svg
+            >Compliar</a
+          >
+          <p class="footer-intro">
+            One app for the whole job, from quote to invoice.<br />Job
+            management software for fire, security and electrical contractors.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h2>Compliar</h2>
+          <ul>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/faqs/">FAQs</a></li>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/switching-to-compliar/">Switching to Compliar</a></li>
+            <li><a href="/compare/">Compare software</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li>
+              <a
+                href="https://app.compliar.co.uk"
+                target="_blank"
+                rel="noopener"
+                aria-label="Sign in to the Compliar app (opens in a new tab)"
+                >Sign in ↗</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Trades</h2>
+          <ul>
+            <li>
+              <a href="/fire-alarm-certificate-software/"
+                >Fire detection and alarm certificates</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-maintenance-software/"
+                >Fire detection and alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-design-software/"
+                >Fire detection and alarm design</a
+              >
+            </li>
+            <li>
+              <a href="/emergency-lighting-certificate-software/"
+                >Emergency lighting certificates</a
+              >
+            </li>
+            <li>
+              <a href="/eicr-and-electrical-certificate-software/"
+                >Electrical certificates</a
+              >
+            </li>
+            <li><a href="/pat-testing-software/">PAT testing</a></li>
+            <li>
+              <a href="/intruder-alarm-maintenance-software/"
+                >Intruder alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/cctv-commissioning-maintenance-software/">CCTV</a>
+            </li>
+            <li>
+              <a href="/access-control-door-entry-software/"
+                >Access control and door entry</a
+              >
+            </li>
+            <li>
+              <a href="/data-centre-critical-site-software/"
+                >Data centres and critical sites</a
+              >
+            </li>
+            <li><a href="/service-report-software/">Service reports</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Log books, tools &amp; guides</h2>
+          <ul>
+            <li>
+              <a href="/fire-log-book-software/">Digital fire log book</a>
+            </li>
+            <li><a href="/log-book/">Log book for property owners</a></li>
+            <li><a href="/fire-log-book-software/#stickers">Stickers</a></li>
+            <li>
+              <a href="/fire-alarm-battery-calculator/"
+                >Fire alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/intruder-alarm-battery-calculator/"
+                >Intruder alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/time-and-cost-calculator/">Time and cost calculator</a>
+            </li>
+            <li><a href="/resources/">Guides and resources</a></li>
+            <li><a href="/sample-documents/">Sample certificates</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Legal &amp; contact</h2>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms &amp; Conditions</a></li>
+            <li>
+              <a href="/privacy/#security">Security &amp; Data Protection</a>
+            </li>
+            <li><a href="/cookies/">Cookies</a></li>
+            <li hidden>
+              <button
+                type="button"
+                class="cookie-settings-link"
+                data-cookie-settings
+              >
+                Cookie settings
+              </button>
+            </li>
+            <li>
+              <a href="mailto:enquiry@compliar.co.uk">enquiry@compliar.co.uk</a>
+            </li>
+            <li><a href="/contact/">Book a demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap foot-bottom">
+        <span>© 2026 COMPLIAR LTD · Built in the UK</span
+        ><span
+          >COMPLIAR LTD is registered in England and Wales, company number
+          17519777, VAT number GB 532 0690 15. Registered office: 11 Wakefield
+          Drive, Endmoor, Kendal, LA8 0BF. ICO registration ZC278853.</span
+        >
+      </div>
+    </footer>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "abdf47c963bb43d086fd6fa762c45059"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
