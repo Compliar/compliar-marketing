@@ -3,6 +3,9 @@
 This is a static HTML, CSS and JavaScript site. No build or dependency
 installation is required.
 
+Brand rules for copy, colour, type and trade order are in
+[docs/BRAND.md](docs/BRAND.md).
+
 From the repository root, start a local preview:
 
 ```sh
