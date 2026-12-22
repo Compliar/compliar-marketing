@@ -7959,6 +7959,82 @@ main:has(> .band > .wrap > .prose:not(.center)) .band.faq .faq-list {
   font-weight: 600;
 }
 
+/* Free fire alarm service record template */
+.template-download-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 40px;
+  align-items: start;
+}
+.template-preview {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+.template-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.template-preview figcaption {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.template-download-panel h2 {
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem);
+  letter-spacing: -0.03em;
+  margin-top: 8px;
+}
+.template-download-panel > p {
+  margin-top: 12px;
+  max-width: 56ch;
+}
+.template-points {
+  margin: 16px 0 0;
+  padding-left: 1.15em;
+  max-width: 56ch;
+}
+.template-points li + li {
+  margin-top: 6px;
+}
+.template-download-panel .help-note {
+  margin: 18px 0;
+  text-align: left;
+}
+.template-preview a {
+  display: block;
+}
+.template-download-panel .sample-offer-box {
+  margin-top: 8px;
+}
+.demo-form .optional {
+  font-weight: 500;
+  color: var(--muted);
+}
+.template-thanks .template-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.template-thanks .template-downloads .btn {
+  width: auto;
+  min-width: 12rem;
+}
+@media (max-width: 800px) {
+  .template-download-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+
 /* Demo form: log book only variant hides contractor-only fields */
 .demo-form [hidden] {
   display: none !important;
