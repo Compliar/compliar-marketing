@@ -267,7 +267,7 @@ if (typeof document !== "undefined") {
         el(
           "p",
           {},
-          "I'm Keiran. I have worked in the electrical, fire and security industry for 20 years and I still do. I show every company round Compliar myself: 15 minutes, a live walk-through on a demo account. I set each new company up myself too, so I take on four to eight a month.",
+          "I'm Keiran. I have worked in the fire, security and electrical industry for 20 years and I still do. I show every company round Compliar myself: 15 minutes, a live walk-through on a demo account. I set each new company up myself too, so I take on four to eight a month.",
         ),
       );
       const cf = el("form", { class: "demo-form sc-contact-form", novalidate: "" });
