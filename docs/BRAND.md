@@ -71,7 +71,9 @@ describe Compliar as compliance software.
 - UK English
 - Plain, specific, short sentences
 - Trade vocabulary where it helps: loop, zone, RAMS, CIS, retention, ARC
-- No hype, no competitor names, no testimonials, no customer logos
+- No hype, no customer logos.
+- Competitors may be named factually on the compare pages.
+- Real testimonials are allowed once they exist. Invented testimonials never are.
 - No “guarantee” wording and no compliance claims
 - Smaller and medium firms can be the angle; never say Compliar is only for them
 - Never mention an early-adopter offer
