@@ -1,4 +1,33 @@
 (() => {
+  const lists = [...document.querySelectorAll(".price-grid-four .price-card .price-list")];
+  lists.forEach((list) => {
+    const items = [...list.children];
+    if (items.length <= 5) return;
+    const plan = list.closest(".price-card")?.querySelector(".price-name");
+    const name = plan ? plan.textContent.trim() : "this plan";
+    items.slice(5).forEach((item) => {
+      item.hidden = true;
+    });
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "plan-more";
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = `See everything in ${name}`;
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") === "true";
+      items.slice(5).forEach((item) => {
+        item.hidden = open;
+      });
+      button.setAttribute("aria-expanded", String(!open));
+      button.textContent = open
+        ? `See everything in ${name}`
+        : `Show fewer ${name} features`;
+    });
+    list.after(button);
+  });
+})();
+
+(() => {
   const format = (amount) =>
     "£" +
     amount.toLocaleString(

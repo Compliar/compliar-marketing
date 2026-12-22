@@ -60,8 +60,8 @@
   banner.innerHTML = `
     <div class="cookie-banner-main">
       <p>
-        We use essential cookies to make our site work, and optional cookies to
-        measure site usage and adverts. <a href="/cookies/">Cookie policy</a>
+        Essential cookies keep the site working. Optional cookies measure usage
+        and ads. <a href="/cookies/">Cookie policy</a>
       </p>
       <div class="cookie-actions">
         <button type="button" class="btn btn-primary btn-sm" data-consent-action="accept-all">Accept All</button>
