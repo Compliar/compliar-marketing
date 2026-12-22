@@ -1,7 +1,9 @@
 // Demo request & contact form: embedded on the homepage (#contact-form) and
 // /contact/ page, plus available as a modal when any [data-demo-open] button is
 // clicked. Pages with [data-sample-offer] also get a short free sample form
-// (separate request type, own event). Submissions go to Web3Forms (enquiry@compliar.co.uk). Google Ads
+// (separate request type, own event). Pages with [data-template-form] get the
+// free fire alarm service record download form (source: template-download).
+// Submissions go to Web3Forms (enquiry@compliar.co.uk). Google Ads
 // conversion fires when marketing consent is granted.
 (() => {
   const ENDPOINT = "https://api.web3forms.com/submit";
@@ -167,6 +169,135 @@
         '" target="_blank" rel="noopener">Open the sample PDF</a></p>' +
         '<p class="sample-more">Also on our <a href="/sample-documents/">Sample documents</a> page.</p>' +
         '<p class="sample-next">Want to see how it runs a whole company? <a href="/contact/?subject=Demo+request" data-demo-open>Book a demo</a></p>';
+      form.replaceWith(card);
+    }
+    return form;
+  }
+
+  const TEMPLATE_PDF =
+    "/assets/documents/fire-alarm-inspection-servicing-record-template.pdf";
+  const TEMPLATE_DOCX =
+    "/assets/documents/fire-alarm-inspection-servicing-record-template.docx";
+
+  function saveTemplateToCrm(payload) {
+    try {
+      const parts = (payload.name || "").trim().split(/\s+/);
+      const firstname = parts.shift() || "";
+      const lastname = parts.join(" ");
+      const note = [
+        "Source: template-download",
+        "Free fire alarm inspection and servicing record template",
+        payload.company ? "Company: " + payload.company : "",
+        "Page: " + payload.page,
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const fields = [
+        { name: "firstname", value: firstname },
+        { name: "lastname", value: lastname },
+        { name: "email", value: payload.email },
+        { name: "company", value: payload.company || "" },
+        { name: "message", value: note },
+      ];
+      fetch(CRM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields,
+          context: { pageUri: payload.page, pageName: document.title },
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function buildTemplateForm() {
+    const id = ++uid;
+    const wrap = document.createElement("div");
+    wrap.innerHTML = `
+      <form class="demo-form template-form" novalidate>
+        <div>
+          <label for="tf-name-${id}">Name *</label>
+          <input id="tf-name-${id}" name="name" type="text" autocomplete="name" placeholder="e.g. David Reynolds" required />
+        </div>
+        <div>
+          <label for="tf-email-${id}">Email *</label>
+          <input id="tf-email-${id}" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.co.uk" required />
+        </div>
+        <div>
+          <label for="tf-company-${id}">Company <span class="optional">(optional)</span></label>
+          <input id="tf-company-${id}" name="company" type="text" autocomplete="organization" placeholder="Harbourview Fire &amp; Security Ltd" />
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="demo-error" role="alert" hidden></div>
+        <button type="submit" class="btn btn-primary">Get the free template</button>
+        <p class="fine">Free download. We keep these details so we can follow up if that is useful. See our <a href="/privacy/">Privacy Policy</a>.</p>
+      </form>`;
+    const form = wrap.firstElementChild;
+    const error = form.querySelector(".demo-error");
+    const button = form.querySelector("button[type=submit]");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      error.hidden = true;
+      if (!form.reportValidity()) return;
+      if (form.elements.botcheck.value) return showDownloads();
+      const payload = {
+        access_key: ACCESS_KEY,
+        subject: "Compliar TEMPLATE DOWNLOAD (not a demo): fire alarm service record",
+        from_name: "Compliar website",
+        source: "template-download",
+        request_type: "template-download",
+        template_requested: "Fire alarm inspection and servicing record",
+        name: form.elements.name.value.trim(),
+        email: form.elements.email.value.trim(),
+        company: form.elements.company.value.trim(),
+        message:
+          "Free template download from the marketing site. Not a demo request.",
+        page: location.href,
+      };
+      button.disabled = true;
+      button.textContent = "Sending…";
+      try {
+        const response = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success)
+          throw new Error(result.message || "Request failed");
+        saveTemplateToCrm(payload);
+        showDownloads();
+      } catch (err) {
+        error.textContent =
+          "Sorry, that didn’t send. Please try again, or email enquiry@compliar.co.uk and we’ll get back to you as soon as possible.";
+        error.hidden = false;
+        button.disabled = false;
+        button.textContent = "Get the free template";
+      }
+    });
+
+    function showDownloads() {
+      const card = document.createElement("div");
+      card.className = "demo-thanks sample-thanks template-thanks";
+      card.setAttribute("role", "status");
+      card.innerHTML =
+        '<div class="demo-thanks-icon" aria-hidden="true">✓</div><h3>Thanks. Your template is ready.</h3>' +
+        '<p class="template-downloads">' +
+        '<a class="btn btn-primary" href="' +
+        TEMPLATE_PDF +
+        '" download>Download the PDF</a>' +
+        '<a class="btn btn-ghost-on-cream" href="' +
+        TEMPLATE_DOCX +
+        '" download>Download the Word file</a>' +
+        "</p>" +
+        '<p class="sample-next">If you would rather these records were generated from the visit, Compliar does that automatically. Every new account includes a 30-day free trial. <a href="/contact/?subject=Demo+request" data-demo-open>Book a demo</a></p>';
       form.replaceWith(card);
     }
     return form;
@@ -343,6 +474,10 @@
     mount.replaceChildren(
       buildSampleForm(host ? host.dataset.sampleOffer : "certificate"),
     );
+  });
+
+  document.querySelectorAll("[data-template-form]").forEach((mount) => {
+    mount.replaceChildren(buildTemplateForm());
   });
 
   document.querySelectorAll("[data-demo-form]").forEach((mount) => {
