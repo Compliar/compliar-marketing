@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google Consent Mode v2 setup -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      // Default consent to denied for UK GDPR/PECR compliance
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
+      // Re-apply an earlier consent choice before the Google tag loads
+      try {
+        var rawPrefs = localStorage.getItem("compliar_cookie_prefs");
+        if (rawPrefs) {
+          var prefs = JSON.parse(rawPrefs);
+          var adState = prefs.marketing ? "granted" : "denied";
+          var anState = prefs.analytics ? "granted" : "denied";
+          gtag("consent", "update", {
+            ad_storage: adState,
+            ad_user_data: adState,
+            ad_personalization: adState,
+            analytics_storage: anState,
+          });
+        } else if (
+          localStorage.getItem("compliar_cookie_consent") === "granted"
+        ) {
+          gtag("consent", "update", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Google tag (gtag.js) for Compliar -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=AW-18545152858"
+    ></script>
+    <script>
+      gtag("js", new Date());
+      gtag("config", "AW-18545152858");
+    </script>
+    <title>Access Control Grades Explained: BS EN 60839 | Compliar</title>
+    <meta
+      name="description"
+      content="Access control grades 1 to 4 explained from BSIA guidance on BS EN 60839. The grade applies to each door, and shared parts must meet the highest grade they serve."
+    />
+    <link
+      rel="canonical"
+      href="https://compliar.co.uk/access-control-grades-explained/"
+    />
+    <meta name="theme-color" content="#1B2430" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2296%22 fill=%22%23192c30%22/%3E%3Cg transform=%22translate(64 64) scale(16)%22%3E%3Cpath d=%22M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z%22 fill=%22%23cf6225%22/%3E%3Cpath d=%22M11 10H18V14H11L10 13V11L11 10Z%22 fill=%22%23e6a98a%22/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Compliar" />
+    <meta
+      property="og:title"
+      content="Access Control Grades Explained: BS EN 60839 | Compliar"
+    />
+    <meta
+      property="og:description"
+      content="Access control grades 1 to 4 explained from BSIA guidance on BS EN 60839. The grade applies to each door, and shared parts must meet the highest grade they serve."
+    />
+    <meta
+      property="og:url"
+      content="https://compliar.co.uk/access-control-grades-explained/"
+    />
+    <meta property="og:image" content="https://compliar.co.uk/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Compliar — job management software for fire, security and electrical contractors"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Access Control Grades Explained: BS EN 60839 | Compliar"
+    />
+    <meta
+      name="twitter:description"
+      content="Access control grades 1 to 4 explained from BSIA guidance on BS EN 60839. The grade applies to each door, and shared parts must meet the highest grade they serve."
+    />
+    <meta name="twitter:image" content="https://compliar.co.uk/og.png" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Compliar",
+              "item": "https://compliar.co.uk/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Resources",
+              "item": "https://compliar.co.uk/resources/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Access control grades explained",
+              "item": "https://compliar.co.uk/access-control-grades-explained/"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Access control grades explained: Grades 1 to 4",
+          "description": "Access control grades 1 to 4 explained from BSIA guidance on BS EN 60839. The grade applies to each door, and shared parts must meet the highest grade they serve.",
+          "image": "https://compliar.co.uk/og.png",
+          "inLanguage": "en-GB",
+          "datePublished": "2026-12-22",
+          "dateModified": "2026-12-22",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://compliar.co.uk/access-control-grades-explained/"
+          },
+          "author": {
+            "@type": "Organization",
+            "name": "Compliar",
+            "url": "https://compliar.co.uk/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Compliar",
+            "url": "https://compliar.co.uk/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What are access control grades 1 to 4?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "BSIA guidance describes Grade 1 as low risk, Grade 2 as low to medium, Grade 3 as medium to high, and Grade 4 as high risk. The grade applies to each access point."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does one grade cover the whole building?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. BSIA says the grade applies to the protected area, not the overall system, so mixed grades can be used. Shared parts must meet the highest grade they serve."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which standard covers access control equipment?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "BS EN 60839-11-1:2013 covers system and component requirements. BS EN 60839-11-2:2015 covers application guidelines for installation and operation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who decides the grade of a door?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "BSIA says the starting point is a risk assessment at each door. The equipment at that door should then meet the grade."
+              }
+            }
+          ]
+        }
+      ]
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/site.css?v=d1411bd28adb" />
+    <script src="/site.js" defer></script>
+    <script src="/cookie-consent.js" defer></script>
+    <script src="/demo-form.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Compliar home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+              fill="#cf6225"
+            />
+            <path d="M11 10H18V14H11L10 13V11L11 10Z" fill="#e6a98a" />
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-text">Compliar</span>
+            <span class="brand-badge">FIRE · SECURITY · ELECTRICAL</span>
+          </span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="/#trades">Trades</a></li>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="sign-in" href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="/contact/">Book a demo</a>
+        </div>
+
+        <details class="mobile-menu">
+          <summary aria-label="Toggle navigation menu">
+            Menu <span aria-hidden="true">☰</span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <ul>
+              <li><a href="/#trades">Trades</a></li>
+              <li><a href="/features/">Features</a></li>
+              <li><a href="/pricing/">Pricing</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Book a demo</a></li>
+              <li>
+                <a href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-intro">
+        <div class="wrap">
+          <div class="crumbs">
+            <a href="/">Compliar</a><i>/</i><a href="/resources/">Resources</a><i>/</i>Access control grades explained
+          </div>
+          <div class="eyebrow">Security · Guide</div>
+          <h1>Access control grades explained: Grades 1 to 4</h1>
+          <p>
+            BS EN 60839-11 grades electronic access control by risk. BSIA guidance applies that grade to each door, not to the building as a whole.
+          </p>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="prose">
+            <p>
+              <strong>This guide is general information. System design should follow the current standard, the risk assessment and a competent designer.</strong>
+              Last reviewed 22 December 2026.
+            </p>
+
+            <h2>The standards</h2>
+            <p>
+              BSI lists BS EN 60839-11-1:2013 as the current system and
+              component requirements for electronic access control used for
+              entry and exit in and around buildings. The public scope includes
+              classification by performance, recognition, logging, duress
+              signalling, self-protection, and environmental conditions. It does
+              not cover access point actuators and sensors, or off-site
+              transmission of intruder or hold-up alarms.
+            </p>
+            <p>
+              BS EN 60839-11-2:2015 gives application guidelines for
+              installation and operation to meet different levels of protection,
+              including planning, installation, commissioning, maintenance and
+              documentation.
+            </p>
+            <h2>The grade belongs to the door</h2>
+            <p>
+              BSIA Form 132, a specifier's guide to access control, says access
+              points are graded according to the business and the risk. The
+              grade applies to the protected area, not to the overall system, so
+              mixed grades can be used in one building. The starting point is a
+              risk assessment at each door. The equipment at that door should
+              meet the grade. Shared parts must meet the highest grade they
+              serve. If that cannot be done, BSIA recommends more than one
+              access control system.
+            </p>
+            <p>
+              BSIA also notes that the grade at a door can rise with time, for
+              example card only during office hours and card plus PIN outside
+              those hours.
+            </p>
+            <h2>The grades at a glance</h2>
+            <p>
+              The table follows BSIA Form 132 Issue 4, which takes account of
+              the BS EN 60839-11 series. It is a specifier's guide, not a
+              substitute for the standards.
+            </p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Grade</th>
+                    <th>Risk</th>
+                    <th>What BSIA describes</th>
+                    <th>Typical examples in the BSIA guide</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>Low</td>
+                    <td>A standalone lock, or an offline system, using a code, PIN or token.</td>
+                    <td>Internal doors, or areas where the aim is to stop the public wandering in.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>Low to medium</td>
+                    <td>An online system using tokens or PINs. Events are received in real time.</td>
+                    <td>Commercial offices and hotels.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>Medium to high</td>
+                    <td>An online system using two-factor authentication, or a single-factor biometric.</td>
+                    <td>Secure areas such as server rooms and data centres.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">4</th>
+                    <td>High</td>
+                    <td>An online system using two or more factors, one of which should be biometric or human image verification.</td>
+                    <td>High-security areas.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              BSIA Form 132 also discusses token technology and cloning risk.
+              Those product examples date, so this guide does not repeat them.
+              Check the current BSIA guidance and the manufacturer's data when
+              you specify a reader.
+            </p>
+            <h2>What to record</h2>
+            <ul>
+              <li>The grade of each access point, and why that grade was chosen.</li>
+              <li>The reader, lock and release at each door.</li>
+              <li>How the door behaves if the access control system or the fire alarm fails.</li>
+              <li>Commissioning results, door by door, and the customer's acceptance.</li>
+            </ul>
+            <p>
+              Electrically locked doors on escape routes also have to release
+              when people need to get out. BS 7273-4 covers how that is arranged
+              with the fire detection and alarm system. The
+              <a href="/access-control-door-entry-software/">access control software page</a>
+              sets out the commissioning checks that follow from that.
+            </p>
+
+          </div>
+        </div>
+      </section>
+      <section class="band faq" id="faq">
+        <div class="wrap">
+          <div class="section-head center">
+            <div class="eyebrow">FAQ</div>
+            <h2>Common questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What are access control grades 1 to 4?</summary>
+              <p>
+                BSIA guidance describes Grade 1 as low risk, Grade 2 as low to medium, Grade 3 as medium to high, and Grade 4 as high risk. The grade applies to each access point.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Does one grade cover the whole building?</summary>
+              <p>
+                No. BSIA says the grade applies to the protected area, not the overall system, so mixed grades can be used. Shared parts must meet the highest grade they serve.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Which standard covers access control equipment?</summary>
+              <p>
+                BS EN 60839-11-1:2013 covers system and component requirements. BS EN 60839-11-2:2015 covers application guidelines for installation and operation.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Who decides the grade of a door?</summary>
+              <p>
+                BSIA says the starting point is a risk assessment at each door. The equipment at that door should then meet the grade.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="prose">
+            <div class="eyebrow" style="color: var(--orange-deep)">
+              In the app
+            </div>
+            <h2>How Compliar helps</h2>
+            <p>
+              Compliar holds access control commissioning, handover and service records, door by door, so the grade, reader and release at each door stay with the site.
+            </p>
+            <p>
+              Compliar keeps the records; competent engineers and the scheme
+              remain responsible for the work and the certificates.
+            </p>
+            <div class="more-links">
+              <a href="/access-control-door-entry-software/">Access control and door entry software</a>
+              <a href="/cctv-standards-and-grading-guide/">CCTV standards and grading</a>
+              <a href="/intruder-alarm-grades-maintenance-guide/">Intruder alarm grades</a>
+              <a href="/nsi-ssaib-audit-records-guide/">Records for a scheme audit</a>
+              <a href="/fire-alarm-categories-explained/">Fire alarm categories explained</a>
+              <a href="/contact/?subject=Demo+request">Book a demo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="final-cta band">
+        <div class="wrap">
+          <h2>One app. Every job, start to finish.</h2>
+          <p>
+            Book a demo and Keiran will walk through Compliar on a demo account. There is no contract.
+          </p>
+          <div class="final-ctas">
+            <a
+              class="btn btn-primary"
+              href="/contact/?subject=Demo+request"
+              data-demo-open
+              >Book a demo</a
+            ><a class="btn btn-ghost-on-navy" href="/getting-started/"
+              >How getting started works</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <a class="foot-brand" href="/"
+            ><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+                fill="#cf6225"
+              /></svg
+            >Compliar</a
+          >
+          <p class="footer-intro">
+            One app for the whole job, from quote to invoice.<br />Job
+            management software for fire, security and electrical contractors.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h2>Compliar</h2>
+          <ul>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/faqs/">FAQs</a></li>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/switching-to-compliar/">Switching to Compliar</a></li>
+            <li><a href="/compare/">Compare software</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li>
+              <a
+                href="https://app.compliar.co.uk"
+                target="_blank"
+                rel="noopener"
+                aria-label="Sign in to the Compliar app (opens in a new tab)"
+                >Sign in ↗</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Trades</h2>
+          <ul>
+            <li>
+              <a href="/fire-alarm-certificate-software/"
+                >Fire detection and alarm certificates</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-maintenance-software/"
+                >Fire detection and alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-design-software/"
+                >Fire detection and alarm design</a
+              >
+            </li>
+            <li>
+              <a href="/emergency-lighting-certificate-software/"
+                >Emergency lighting certificates</a
+              >
+            </li>
+            <li>
+              <a href="/eicr-and-electrical-certificate-software/"
+                >Electrical certificates</a
+              >
+            </li>
+            <li><a href="/pat-testing-software/">PAT testing</a></li>
+            <li>
+              <a href="/intruder-alarm-maintenance-software/"
+                >Intruder alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/cctv-commissioning-maintenance-software/">CCTV</a>
+            </li>
+            <li>
+              <a href="/access-control-door-entry-software/"
+                >Access control and door entry</a
+              >
+            </li>
+            <li>
+              <a href="/data-centre-critical-site-software/"
+                >Data centres and critical sites</a
+              >
+            </li>
+            <li><a href="/service-report-software/">Service reports</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Log books, tools &amp; guides</h2>
+          <ul>
+            <li>
+              <a href="/fire-log-book-software/">Digital fire log book</a>
+            </li>
+            <li><a href="/log-book/">Log book for property owners</a></li>
+            <li><a href="/fire-log-book-software/#stickers">Stickers</a></li>
+            <li>
+              <a href="/fire-alarm-battery-calculator/"
+                >Fire alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/intruder-alarm-battery-calculator/"
+                >Intruder alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/time-and-cost-calculator/">Time and cost calculator</a>
+            </li>
+            <li><a href="/resources/">Guides and resources</a></li>
+            <li><a href="/sample-documents/">Sample certificates</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Legal &amp; contact</h2>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms &amp; Conditions</a></li>
+            <li>
+              <a href="/privacy/#security">Security &amp; Data Protection</a>
+            </li>
+            <li><a href="/cookies/">Cookies</a></li>
+            <li hidden>
+              <button
+                type="button"
+                class="cookie-settings-link"
+                data-cookie-settings
+              >
+                Cookie settings
+              </button>
+            </li>
+            <li>
+              <a href="mailto:enquiry@compliar.co.uk">enquiry@compliar.co.uk</a>
+            </li>
+            <li><a href="/contact/">Book a demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap foot-bottom">
+        <span>© 2026 COMPLIAR LTD · Built in the UK</span
+        ><span
+          >COMPLIAR LTD is registered in England and Wales, company number
+          17519777, VAT number GB 532 0690 15. Registered office: 11 Wakefield
+          Drive, Endmoor, Kendal, LA8 0BF. ICO registration ZC278853.</span
+        >
+      </div>
+    </footer>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "abdf47c963bb43d086fd6fa762c45059"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>

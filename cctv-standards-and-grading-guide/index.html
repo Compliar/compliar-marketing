@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google Consent Mode v2 setup -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      // Default consent to denied for UK GDPR/PECR compliance
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
+      // Re-apply an earlier consent choice before the Google tag loads
+      try {
+        var rawPrefs = localStorage.getItem("compliar_cookie_prefs");
+        if (rawPrefs) {
+          var prefs = JSON.parse(rawPrefs);
+          var adState = prefs.marketing ? "granted" : "denied";
+          var anState = prefs.analytics ? "granted" : "denied";
+          gtag("consent", "update", {
+            ad_storage: adState,
+            ad_user_data: adState,
+            ad_personalization: adState,
+            analytics_storage: anState,
+          });
+        } else if (
+          localStorage.getItem("compliar_cookie_consent") === "granted"
+        ) {
+          gtag("consent", "update", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Google tag (gtag.js) for Compliar -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=AW-18545152858"
+    ></script>
+    <script>
+      gtag("js", new Date());
+      gtag("config", "AW-18545152858");
+    </script>
+    <title>CCTV Standards and Operational Requirements | Compliar</title>
+    <meta
+      name="description"
+      content="CCTV standards for installers and maintainers: BS EN 62676 operational requirements, image categories, BS 8418 remote monitoring, and ICO data protection basics."
+    />
+    <link
+      rel="canonical"
+      href="https://compliar.co.uk/cctv-standards-and-grading-guide/"
+    />
+    <meta name="theme-color" content="#1B2430" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2296%22 fill=%22%23192c30%22/%3E%3Cg transform=%22translate(64 64) scale(16)%22%3E%3Cpath d=%22M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z%22 fill=%22%23cf6225%22/%3E%3Cpath d=%22M11 10H18V14H11L10 13V11L11 10Z%22 fill=%22%23e6a98a%22/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Compliar" />
+    <meta
+      property="og:title"
+      content="CCTV Standards and Operational Requirements | Compliar"
+    />
+    <meta
+      property="og:description"
+      content="CCTV standards for installers and maintainers: BS EN 62676 operational requirements, image categories, BS 8418 remote monitoring, and ICO data protection basics."
+    />
+    <meta
+      property="og:url"
+      content="https://compliar.co.uk/cctv-standards-and-grading-guide/"
+    />
+    <meta property="og:image" content="https://compliar.co.uk/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Compliar — job management software for fire, security and electrical contractors"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="CCTV Standards and Operational Requirements | Compliar"
+    />
+    <meta
+      name="twitter:description"
+      content="CCTV standards for installers and maintainers: BS EN 62676 operational requirements, image categories, BS 8418 remote monitoring, and ICO data protection basics."
+    />
+    <meta name="twitter:image" content="https://compliar.co.uk/og.png" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Compliar",
+              "item": "https://compliar.co.uk/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Resources",
+              "item": "https://compliar.co.uk/resources/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "CCTV standards and grading",
+              "item": "https://compliar.co.uk/cctv-standards-and-grading-guide/"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "CCTV standards explained: BS EN 62676 and BS 8418",
+          "description": "CCTV standards for installers and maintainers: BS EN 62676 operational requirements, image categories, BS 8418 remote monitoring, and ICO data protection basics.",
+          "image": "https://compliar.co.uk/og.png",
+          "inLanguage": "en-GB",
+          "datePublished": "2026-12-22",
+          "dateModified": "2026-12-22",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://compliar.co.uk/cctv-standards-and-grading-guide/"
+          },
+          "author": {
+            "@type": "Organization",
+            "name": "Compliar",
+            "url": "https://compliar.co.uk/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Compliar",
+            "url": "https://compliar.co.uk/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is BS EN 62676?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is the European standard series for video surveillance systems used in security applications. Part 1-1 sets system requirements agreed in the operational requirement. The application guidelines cover planning, installation, commissioning and maintenance."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is an operational requirement for CCTV?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is the agreed statement of what the system must do: its purpose, the areas covered, the activities to be captured, and the image detail needed. BSI places that agreement in the operational requirement."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does BS EN 62676 cover remotely monitored detector-activated CCTV?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "BS EN 62676-1-1 excludes those systems. BS 8418 covers the design, installation, commissioning, maintenance and operation of detection-activated video surveillance systems."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do data protection rules apply to a CCTV installation?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, where the system views or records identifiable people. The ICO says UK GDPR and the Data Protection Act 2018 apply. The system owner is responsible for lawful use."
+              }
+            }
+          ]
+        }
+      ]
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/site.css?v=d1411bd28adb" />
+    <script src="/site.js" defer></script>
+    <script src="/cookie-consent.js" defer></script>
+    <script src="/demo-form.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Compliar home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+              fill="#cf6225"
+            />
+            <path d="M11 10H18V14H11L10 13V11L11 10Z" fill="#e6a98a" />
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-text">Compliar</span>
+            <span class="brand-badge">FIRE · SECURITY · ELECTRICAL</span>
+          </span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="/#trades">Trades</a></li>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="sign-in" href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="/contact/">Book a demo</a>
+        </div>
+
+        <details class="mobile-menu">
+          <summary aria-label="Toggle navigation menu">
+            Menu <span aria-hidden="true">☰</span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <ul>
+              <li><a href="/#trades">Trades</a></li>
+              <li><a href="/features/">Features</a></li>
+              <li><a href="/pricing/">Pricing</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Book a demo</a></li>
+              <li>
+                <a href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-intro">
+        <div class="wrap">
+          <div class="crumbs">
+            <a href="/">Compliar</a><i>/</i><a href="/resources/">Resources</a><i>/</i>CCTV standards and grading
+          </div>
+          <div class="eyebrow">Security · Guide</div>
+          <h1>CCTV standards explained: BS EN 62676 and BS 8418</h1>
+          <p>
+            What installers and maintainers need from the video surveillance standards: the operational requirement, image detail, grading, remote monitoring, and the data protection points that sit alongside the technical work.
+          </p>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="prose">
+            <p>
+              <strong>This guide is general information. System design should follow the current standard, the risk assessment and a competent designer.</strong>
+              Last reviewed 22 December 2026.
+            </p>
+
+            <h2>Which standard does what</h2>
+            <p>
+              BSI describes BS EN 62676-1-1:2014 as the system-requirements part
+              for video surveillance systems, still called CCTV in much of the
+              trade. It sets minimum performance and functional requirements to
+              be agreed between the customer, law enforcement where applicable,
+              and the supplier in the operational requirement. It does not cover
+              design, planning, installation, testing, operation or maintenance,
+              and it excludes remotely monitored detector-activated systems.
+            </p>
+            <p>
+              Those later stages sit in the application guidelines. BSI
+              published BS EN IEC 62676-4:2025 on 30 November 2025. It covers
+              planning, design, installation, testing, commissioning and
+              maintaining a video surveillance system. The 2015 edition remains
+              widely referenced on existing jobs. Check which edition the
+              specification names.
+            </p>
+            <p>
+              Remotely monitored detector-activated systems are dealt with in
+              <a href="/what-is-a-bs-8418-cctv-system/">BS 8418</a>, not in
+              BS EN 62676-1-1.
+            </p>
+            <h2>Start with the operational requirement</h2>
+            <p>
+              BSI says the operational requirement is where the customer, law
+              enforcement where applicable, and the supplier agree what the
+              system must do. NSI's CCTV code of practice, based on
+              BS EN 62676-4:2015, calls the same document the user requirement.
+              NSI says it is developed by the user, or by the installer in
+              discussion with the user, and that it should cover the purpose of
+              the system, the areas under surveillance, the activities to be
+              captured, and the image detail needed at each location.
+            </p>
+            <p>
+              SSAIB's video surveillance certification scheme says a system
+              should be designed around the identified risk, and that purpose,
+              coverage, image quality, recording and operating procedures should
+              be set out in agreed operational requirements. Record the agreed
+              requirement with the commissioning documents. The next engineer
+              needs it at the first maintenance visit.
+            </p>
+            <h2>Grading and environmental class</h2>
+            <p>
+              NSI notes that BS EN 62676 includes grading of CCTV systems, and
+              that NSI's own CCTV code omits that grading. Compliance with the
+              NSI code cannot be used to claim compliance with the BS EN 62676
+              series. The existing Compliar CCTV page already records the
+              practical point: the grade and the performance a site needs come
+              from its operational requirement.
+            </p>
+            <p>
+              BSI's public scope for BS EN 62676-1-1 also says components are
+              classified by environment, in four environmental classes. This
+              guide does not reproduce the grade-by-grade or class-by-class
+              tables from the standard. Check the current edition when you
+              specify or inspect.
+            </p>
+            <h2>Image categories</h2>
+            <p>
+              NSI's code, following BS EN 62676-4:2015, uses image categories so
+              the operational requirement can say how much detail a camera must
+              show. In plain terms:
+            </p>
+            <ul>
+              <li><strong>Monitor:</strong> see the number, direction and speed of people across a wide area.</li>
+              <li><strong>Detect:</strong> tell whether a person is present.</li>
+              <li><strong>Observe:</strong> see some characteristic details, such as distinctive clothing, while still seeing the surrounding activity.</li>
+              <li><strong>Recognise:</strong> say with a high degree of confidence whether a person is someone already seen.</li>
+              <li><strong>Identify:</strong> picture quality sufficient to establish identity.</li>
+            </ul>
+            <p>
+              NSI says the wrong category produces a system that does not meet
+              the user's expectations. The 2025 application guidelines are now
+              the current BSI edition, so do not assume a 2015 category name
+              still matches a new specification. Check the edition named on the
+              job.
+            </p>
+            <h2>What maintainers should check</h2>
+            <p>
+              NSI's preventive maintenance checklist for CCTV includes confirming
+              the number and type of cameras against the specification, checking
+              image quality against the commissioning reference images, checking
+              fields of view for obstruction, testing interfaces with alarms,
+              checking that retained data meets the retention policy, and
+              confirming that the system still meets the agreed user
+              requirement. Record defects and what was done about them.
+            </p>
+            <h2>Data protection</h2>
+            <p>
+              The ICO says organisations that use video surveillance to view or
+              record individuals are processing personal data, and that UK GDPR
+              and the Data Protection Act 2018 apply. The ICO guidance covers
+              CCTV, ANPR and related systems, and it is currently under review
+              following the Data (Use and Access) Act. The ICO says use should
+              be lawful, fair and transparent.
+            </p>
+            <p>
+              The Surveillance Camera Code of Practice, issued under the
+              Protection of Freedoms Act 2012, applies to relevant authorities
+              in England and Wales. The ICO says other operators are encouraged
+              to follow it as good practice. Scotland has its own public-space
+              CCTV strategy. Lawful use of the footage is a matter for the
+              system owner. The installer still needs to know that cameras,
+              retention and export arrangements can affect that duty, and should
+              not give legal advice in place of the customer's own advice.
+            </p>
+            <h2>Remote monitoring</h2>
+            <p>
+              A detector-activated system that sends images to a remote video
+              response centre, and that needs a police unique reference number,
+              is a BS 8418 job. Read the
+              <a href="/what-is-a-bs-8418-cctv-system/">BS 8418 guide</a>
+              for Type A and Type A+, and for what NSI says about police
+              response.
+            </p>
+
+          </div>
+        </div>
+      </section>
+      <section class="band faq" id="faq">
+        <div class="wrap">
+          <div class="section-head center">
+            <div class="eyebrow">FAQ</div>
+            <h2>Common questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What is BS EN 62676?</summary>
+              <p>
+                It is the European standard series for video surveillance systems used in security applications. Part 1-1 sets system requirements agreed in the operational requirement. The application guidelines cover planning, installation, commissioning and maintenance.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What is an operational requirement for CCTV?</summary>
+              <p>
+                It is the agreed statement of what the system must do: its purpose, the areas covered, the activities to be captured, and the image detail needed. BSI places that agreement in the operational requirement.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Does BS EN 62676 cover remotely monitored detector-activated CCTV?</summary>
+              <p>
+                BS EN 62676-1-1 excludes those systems. BS 8418 covers the design, installation, commissioning, maintenance and operation of detection-activated video surveillance systems.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Do data protection rules apply to a CCTV installation?</summary>
+              <p>
+                Yes, where the system views or records identifiable people. The ICO says UK GDPR and the Data Protection Act 2018 apply. The system owner is responsible for lawful use.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="prose">
+            <div class="eyebrow" style="color: var(--orange-deep)">
+              In the app
+            </div>
+            <h2>How Compliar helps</h2>
+            <p>
+              Compliar holds CCTV commissioning, handover and maintenance records referenced to BS EN 62676, so the operational requirement, camera schedule and visit results stay with the job.
+            </p>
+            <p>
+              Compliar keeps the records; competent engineers and the scheme
+              remain responsible for the work and the certificates.
+            </p>
+            <div class="more-links">
+              <a href="/what-is-a-bs-8418-cctv-system/">What is a BS 8418 CCTV system?</a>
+              <a href="/cctv-commissioning-maintenance-software/">CCTV commissioning and maintenance software</a>
+              <a href="/access-control-grades-explained/">Access control grades explained</a>
+              <a href="/intruder-alarm-grades-maintenance-guide/">Intruder alarm grades</a>
+              <a href="/nsi-ssaib-audit-records-guide/">Records for a scheme audit</a>
+              <a href="/contact/?subject=Demo+request">Book a demo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="final-cta band">
+        <div class="wrap">
+          <h2>One app. Every job, start to finish.</h2>
+          <p>
+            Book a demo and Keiran will walk through Compliar on a demo account. There is no contract.
+          </p>
+          <div class="final-ctas">
+            <a
+              class="btn btn-primary"
+              href="/contact/?subject=Demo+request"
+              data-demo-open
+              >Book a demo</a
+            ><a class="btn btn-ghost-on-navy" href="/getting-started/"
+              >How getting started works</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <a class="foot-brand" href="/"
+            ><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+                fill="#cf6225"
+              /></svg
+            >Compliar</a
+          >
+          <p class="footer-intro">
+            One app for the whole job, from quote to invoice.<br />Job
+            management software for fire, security and electrical contractors.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h2>Compliar</h2>
+          <ul>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/faqs/">FAQs</a></li>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/switching-to-compliar/">Switching to Compliar</a></li>
+            <li><a href="/compare/">Compare software</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li>
+              <a
+                href="https://app.compliar.co.uk"
+                target="_blank"
+                rel="noopener"
+                aria-label="Sign in to the Compliar app (opens in a new tab)"
+                >Sign in ↗</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Trades</h2>
+          <ul>
+            <li>
+              <a href="/fire-alarm-certificate-software/"
+                >Fire detection and alarm certificates</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-maintenance-software/"
+                >Fire detection and alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-design-software/"
+                >Fire detection and alarm design</a
+              >
+            </li>
+            <li>
+              <a href="/emergency-lighting-certificate-software/"
+                >Emergency lighting certificates</a
+              >
+            </li>
+            <li>
+              <a href="/eicr-and-electrical-certificate-software/"
+                >Electrical certificates</a
+              >
+            </li>
+            <li><a href="/pat-testing-software/">PAT testing</a></li>
+            <li>
+              <a href="/intruder-alarm-maintenance-software/"
+                >Intruder alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/cctv-commissioning-maintenance-software/">CCTV</a>
+            </li>
+            <li>
+              <a href="/access-control-door-entry-software/"
+                >Access control and door entry</a
+              >
+            </li>
+            <li>
+              <a href="/data-centre-critical-site-software/"
+                >Data centres and critical sites</a
+              >
+            </li>
+            <li><a href="/service-report-software/">Service reports</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Log books, tools &amp; guides</h2>
+          <ul>
+            <li>
+              <a href="/fire-log-book-software/">Digital fire log book</a>
+            </li>
+            <li><a href="/log-book/">Log book for property owners</a></li>
+            <li><a href="/fire-log-book-software/#stickers">Stickers</a></li>
+            <li>
+              <a href="/fire-alarm-battery-calculator/"
+                >Fire alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/intruder-alarm-battery-calculator/"
+                >Intruder alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/time-and-cost-calculator/">Time and cost calculator</a>
+            </li>
+            <li><a href="/resources/">Guides and resources</a></li>
+            <li><a href="/sample-documents/">Sample certificates</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Legal &amp; contact</h2>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms &amp; Conditions</a></li>
+            <li>
+              <a href="/privacy/#security">Security &amp; Data Protection</a>
+            </li>
+            <li><a href="/cookies/">Cookies</a></li>
+            <li hidden>
+              <button
+                type="button"
+                class="cookie-settings-link"
+                data-cookie-settings
+              >
+                Cookie settings
+              </button>
+            </li>
+            <li>
+              <a href="mailto:enquiry@compliar.co.uk">enquiry@compliar.co.uk</a>
+            </li>
+            <li><a href="/contact/">Book a demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap foot-bottom">
+        <span>© 2026 COMPLIAR LTD · Built in the UK</span
+        ><span
+          >COMPLIAR LTD is registered in England and Wales, company number
+          17519777, VAT number GB 532 0690 15. Registered office: 11 Wakefield
+          Drive, Endmoor, Kendal, LA8 0BF. ICO registration ZC278853.</span
+        >
+      </div>
+    </footer>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "abdf47c963bb43d086fd6fa762c45059"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
