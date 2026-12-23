@@ -32,3 +32,11 @@ test("brand guide names the wordmark and trade order", () => {
   assert.match(md, /#1B2430/);
   assert.match(md, /#E07B39/);
 });
+
+test("the homepage does not claim that every table can be exported", () => {
+  // The app's export covers the main lists (customers, sites, assets, jobs,
+  // certificates, defects, quotes, invoices, parts, people and timesheets),
+  // not every table it holds.
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.doesNotMatch(html, /every table/i);
+});
