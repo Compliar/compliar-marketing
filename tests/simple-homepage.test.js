@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const read = (...p) => fs.readFileSync(path.join(root, ...p), "utf8");
-const DEEPER = ["how-it-works", "fire", "security", "electrical", "customer-portal", "integrations"];
+const DEEPER = ["how-it-works", "fire", "security", "electrical", "customer-portal", "integrations", "certificates-only"];
 
 function htmlFiles(dir = root) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -72,4 +72,28 @@ test("old homepage anchors forward to a section that exists", () => {
     if (id) assert.ok(read(page, "index.html").includes(`id="${id}"`));
     assert.ok(!read("index.html").includes(` id="${from}"`), from);
   }
+});
+
+test("every page footer links to the deeper pages", () => {
+  for (const file of htmlFiles()) {
+    const footer = fs.readFileSync(file, "utf8").match(/<footer[\s\S]*<\/footer>/);
+    if (!footer) continue;
+    for (const p of DEEPER) assert.ok(footer[0].includes(`href="/${p}/"`), `${path.relative(root, file)}: ${p}`);
+  }
+});
+
+test("only the comparison pages name accounting software other than Xero", () => {
+  for (const file of htmlFiles()) {
+    const rel = path.relative(root, file);
+    if (!rel.startsWith("compare")) assert.doesNotMatch(fs.readFileSync(file, "utf8"), /quickbooks/i, rel);
+  }
+});
+
+test("certificates only: prices, limits and demo wording", () => {
+  const html = read("certificates-only", "index.html");
+  const main = html.match(/<main[\s\S]*<\/main>/)[0].replace(/\s+/g, " ");
+  for (const text of ["£25", "£50", "50p per certificate", "75p", "Billed monthly", "PAT reports are not included", "You need signal to start a certificate", "You cannot sign up for this plan online yet", "Book a demo"])
+    assert.ok(main.includes(text), text);
+  assert.doesNotMatch(main, /buy now|sign up now|get started now|\/signup/i);
+  assert.match(read("pricing", "index.html"), /href="\/certificates-only\/"/);
 });
