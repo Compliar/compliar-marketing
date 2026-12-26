@@ -5,6 +5,7 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const read = (...p) => fs.readFileSync(path.join(root, ...p), "utf8");
+const SIGN_UP = "https://app.compliar.co.uk/signup";
 const DEEPER = ["how-it-works", "fire", "security", "electrical", "customer-portal", "integrations", "certificates-only"];
 
 function htmlFiles(dir = root) {
@@ -89,13 +90,23 @@ test("only the comparison pages name accounting software other than Xero", () =>
   }
 });
 
-test("certificates only: prices, limits and demo wording", () => {
+test("certificates only: prices, limits, terms and the app's sign-up page", () => {
   const html = read("certificates-only", "index.html");
   const main = html.match(/<main[\s\S]*<\/main>/)[0].replace(/\s+/g, " ");
-  for (const text of ["£25", "£50", "50p per certificate", "75p", "Billed monthly", "PAT reports are not included", "You need signal to start a certificate", "This plan is not open yet.", "Book a demo"])
+  for (const text of ["£25", "£50", "50p per certificate", "75p", "Billed monthly", "PAT reports are not included", "You need signal to start a certificate", "Your first 3 certificates are free", "no 30-day free trial", "Book a demo", 'href="/terms/#certificates-only"', `href="${SIGN_UP}"`])
     assert.ok(main.includes(text), text);
-  assert.doesNotMatch(main, /buy now|sign up now|get started now|\/signup/i);
-  assert.match(html.match(/name="description"\s+content="([^"]*)"/)[1], /not open yet/);
-  assert.match(read("pricing", "index.html"), /href="\/certificates-only\/"[\s\S]{0,250}Not open yet/);
-  assert.match(read("index.html"), /It is not open yet\.\s+<a href="\/certificates-only\/"/);
+  const section = read("pricing", "index.html").match(/<section[^>]*id="certificates-only"[\s\S]*?<\/section>/)[0].replace(/\s+/g, " ");
+  for (const text of ["£25", "£50", "75p", "first 3 certificates are free", "No monthly fee", 'href="/terms/#certificates-only"', `href="${SIGN_UP}"`])
+    assert.ok(section.includes(text), text);
+  for (const page of [html, read("pricing", "index.html"), read("index.html")]) assert.doesNotMatch(page, /not open yet/i);
+});
+
+test("the certificates only terms carry the same prices and limits, and agree with the privacy policy", () => {
+  const terms = read("terms", "index.html").match(/<h2 id="certificates-only">[\s\S]*?(?=<h2>4\.)/)[0].replace(/\s+/g, " ");
+  for (const text of ["50 for &pound;25 plus VAT or 100 for &pound;50 plus VAT", "75p each plus VAT", "3 free certificates", "within 14 days", "7 days later", "up to 25 certificates", "30 days' notice", "businesses only"])
+    assert.ok(terms.includes(text), text);
+  assert.doesNotMatch(terms, /\[D\d\]|guarantee|compliant|certified|approved/i);
+  assert.equal((terms.match(/<li>/g) || []).length, 18);
+  assert.match(terms, /exported for 30 days after you close it and are then deleted/);
+  assert.match(read("privacy", "index.html").replace(/\s+/g, " "), /export for 30 days after your subscription ends \(or, on the certificates only plan, after you close your account\) and is then deleted/);
 });

@@ -90,7 +90,11 @@ describe Compliar as compliance software.
 - Footer line: “One app for the whole job, from quote to invoice.”
 - Primary action: Book a demo
 - Secondary actions: See how it works, See pricing
-- There is no self-serve sign-up. `/signup` goes to the demo booking page
+- The certificates only plan is the one thing this site asks people to sign up
+  for themselves, at https://app.compliar.co.uk/signup. Everything else starts
+  with a demo, and this site's own `/signup` goes to the demo booking page
+- Certificates only prices, limits and terms must match the app
+  (`src/lib/cert-credits.ts` there) and section 3C of `/terms/`
 - Certificates and log books keep their own branding, templates, wording and
   layout. Do not restyle those pages from this sheet beyond site-wide chrome
   that already exists
