@@ -4,6 +4,11 @@ const legacySections = {
   certificates: "/features/#coverage-title",
   faq: "/faqs/",
   roadmap: "/about/#roadmap",
+  "see-it-working": "/how-it-works/",
+  records: "/how-it-works/#records",
+  "security-data": "/how-it-works/#security-data",
+  "import-your-data": "/switching-to-compliar/",
+  about: "/about/",
 };
 if (location.pathname === "/" || location.pathname === "/index.html") {
   const destination = legacySections[location.hash.slice(1)];

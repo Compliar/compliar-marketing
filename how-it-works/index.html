@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google Consent Mode v2 setup -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      // Default consent to denied for UK GDPR/PECR compliance
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
+      // Re-apply an earlier consent choice before the Google tag loads
+      try {
+        var rawPrefs = localStorage.getItem("compliar_cookie_prefs");
+        if (rawPrefs) {
+          var prefs = JSON.parse(rawPrefs);
+          var adState = prefs.marketing ? "granted" : "denied";
+          var anState = prefs.analytics ? "granted" : "denied";
+          gtag("consent", "update", {
+            ad_storage: adState,
+            ad_user_data: adState,
+            ad_personalization: adState,
+            analytics_storage: anState,
+          });
+        } else if (
+          localStorage.getItem("compliar_cookie_consent") === "granted"
+        ) {
+          gtag("consent", "update", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Google tag (gtag.js) for Compliar -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=AW-18545152858"
+    ></script>
+    <script>
+      gtag("js", new Date());
+      gtag("config", "AW-18545152858");
+    </script>
+    <title>How Compliar Works: One Job From Quote to Invoice | Compliar</title>
+    <meta
+      name="description"
+      content="Follow one job through Compliar in five steps: quote it, schedule it, test it, certify it and invoice it. For fire, security and electrical contractors."
+    />
+    <link rel="canonical" href="https://compliar.co.uk/how-it-works/" />
+    <meta name="theme-color" content="#1B2430" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Compliar" />
+    <meta property="og:title" content="How Compliar Works: One Job From Quote to Invoice | Compliar" />
+    <meta
+      property="og:description"
+      content="Follow one job through Compliar in five steps: quote it, schedule it, test it, certify it and invoice it. For fire, security and electrical contractors."
+    />
+    <meta property="og:url" content="https://compliar.co.uk/how-it-works/" />
+    <meta property="og:image" content="https://compliar.co.uk/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2296%22 fill=%22%23192c30%22/%3E%3Cg transform=%22translate(64 64) scale(16)%22%3E%3Cpath d=%22M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z%22 fill=%22%23cf6225%22/%3E%3Cpath d=%22M11 10H18V14H11L10 13V11L11 10Z%22 fill=%22%23e6a98a%22/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/site.css?v=8876cdec7fcc" />
+    <script src="/site.js" defer></script>
+    <script src="/cookie-consent.js" defer></script>
+    <script src="/demo-form.js" defer></script>
+    <meta name="twitter:image" content="https://compliar.co.uk/og.png" />
+    <meta
+      property="og:image:alt"
+      content="Compliar — job management software for fire, security and electrical contractors"
+    />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "How Compliar Works: One Job From Quote to Invoice | Compliar",
+          "description": "Follow one job through Compliar in five steps: quote it, schedule it, test it, certify it and invoice it. For fire, security and electrical contractors.",
+          "url": "https://compliar.co.uk/how-it-works/"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Compliar",
+              "item": "https://compliar.co.uk/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "How it works",
+              "item": "https://compliar.co.uk/how-it-works/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Compliar: fire, security, electrical. Home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+              fill="#cf6225"
+            />
+            <path d="M11 10H18V14H11L10 13V11L11 10Z" fill="#e6a98a" />
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-text">Compliar</span>
+            <span class="brand-badge">FIRE · SECURITY · ELECTRICAL</span>
+          </span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="/#trades">Trades</a></li>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="sign-in" href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="/contact/">Book a demo</a>
+        </div>
+
+        <details class="mobile-menu">
+          <summary aria-label="Toggle navigation menu">
+            Menu <span aria-hidden="true">☰</span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <ul>
+              <li><a href="/#trades">Trades</a></li>
+              <li><a href="/features/">Features</a></li>
+              <li><a href="/pricing/">Pricing</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Book a demo</a></li>
+              <li>
+                <a href="https://app.compliar.co.uk" aria-label="Sign in to the Compliar app">Sign in</a>
+              </li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-intro">
+        <div class="wrap">
+          <div class="eyebrow">How it works</div>
+          <h1>One job in five steps.</h1>
+          <p>
+            From the first call to the invoice, nothing is typed twice.
+          </p>
+        </div>
+      </section>
+      <section class="v2-section v2-dark" id="steps" aria-labelledby="steps-title">
+        <div class="wrap">
+          <div class="v2-head">
+            <h2 class="v2-h2" id="steps-title">Five screens, in the order the work happens.</h2>
+            <p class="v2-lead">
+              Tap any screen to see it full size. All screens are the app on the
+              Harbourview sample company. Drawings, handover packs and the rest
+              are on the
+              <a href="/features/" style="color: #f6c3a2">features page</a>.
+            </p>
+          </div>
+          <div class="job-flow">
+            <div class="job-flow-pair">
+              <figure class="laptop-frame">
+                <div class="device-bar" aria-hidden="true">
+                  <i></i><i></i><i></i><span>1. Quote it</span>
+                </div>
+                <a
+                  class="shot"
+                  href="/assets/screens/desk-quotes-tenders.webp"
+                  aria-label="Tap to enlarge the Quote it screen"
+                >
+                  <img
+                    src="/assets/screens/crop-quotes.webp"
+                    width="1600"
+                    height="620"
+                    loading="lazy"
+                    alt="Compliar Quotes list on sample data with status and type filters and tabs for Needs action, All quotes, Sales, Defect and Prospect pipeline"
+                    decoding="async"
+                  />
+                  <span class="shot-enlarge">Tap to enlarge</span>
+                </a>
+                <div class="laptop-base" aria-hidden="true"></div>
+                <figcaption>
+                  <strong>1. Quote it</strong>
+                  <ul>
+                    <li>Raise the enquiry as a quote.</li>
+                    <li>Sales, defect and project quotes are numbered separately.</li>
+                    <li>The customer approves from a link in the email.</li>
+                    <li>On Design, device counts and cable runs come off the drawing into the quote.</li>
+                  </ul>
+                </figcaption>
+              </figure>
+              <figure class="laptop-frame">
+                <div class="device-bar" aria-hidden="true">
+                  <i></i><i></i><i></i><span>2. Schedule it</span>
+                </div>
+                <a
+                  class="shot"
+                  href="/assets/screens/desk-calendar.webp"
+                  aria-label="Tap to enlarge the Schedule it screen"
+                >
+                  <img
+                    src="/assets/screens/desk-calendar.webp"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    alt="Compliar calendar on sample data with a set-up checklist for the board, a pencil-in switch, job type filters with counts and Suggest a plan and Print buttons"
+                    decoding="async"
+                  />
+                  <span class="shot-enlarge">Tap to enlarge</span>
+                </a>
+                <div class="laptop-base" aria-hidden="true"></div>
+                <figcaption>
+                  <strong>2. Schedule it</strong>
+                  <ul>
+                    <li>Maintenance plans generate the routine visits.</li>
+                    <li>The calendar shows them by engineer.</li>
+                    <li>Tick jobs, plan the route and drag them onto a day.</li>
+                  </ul>
+                </figcaption>
+              </figure>
+            </div>
+
+            <figure class="job-flow-phone">
+              <div class="phone-device">
+                <a
+                  class="shot"
+                  href="/assets/screens/field-11-asset-tests.webp"
+                  aria-label="Tap to enlarge the Test it screen"
+                >
+                  <img
+                    src="/assets/screens/crop-field-tests.webp"
+                    width="750"
+                    height="1180"
+                    loading="lazy"
+                    alt="Compliar field app on a phone showing the asset testing list for an emergency lighting job, with Pass, Fail and No test buttons for each exit sign"
+                    decoding="async"
+                  />
+                  <span class="shot-enlarge">Tap to enlarge</span>
+                </a>
+              </div>
+              <figcaption>
+                <strong>3. Test it</strong>
+                <ul>
+                  <li>The engineer works down the asset list: Pass, Fail or No test.</li>
+                  <li>The same list covers a fire visit or a security visit, including an intruder or access control service.</li>
+                  <li>Parts, time and RAMS are signed on the phone, with or without signal.</li>
+                  <li>A failed device becomes a defect and goes into a quote without re-typing.</li>
+                </ul>
+              </figcaption>
+            </figure>
+
+            <div class="job-flow-pair">
+              <figure class="laptop-frame">
+                <div class="device-bar" aria-hidden="true">
+                  <i></i><i></i><i></i><span>4. Certify it</span>
+                </div>
+                <a
+                  class="shot"
+                  href="/assets/screens/desk-13-certificate-issued.webp"
+                  aria-label="Tap to enlarge the Certify it screen"
+                >
+                  <img
+                    src="/assets/screens/desk-13-certificate-issued.webp"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    alt="Compliar issued fire detection and alarm system periodic inspection and servicing certificate on sample data, laid out to BS 5839-1, with print, preview, download, amend, void and send buttons"
+                    decoding="async"
+                  />
+                  <span class="shot-enlarge">Tap to enlarge</span>
+                </a>
+                <div class="laptop-base" aria-hidden="true"></div>
+                <figcaption>
+                  <strong>4. Certify it</strong>
+                  <ul>
+                    <li>The certificate is issued from the visit and held against the site.</li>
+                    <li>Once issued it cannot be deleted.</li>
+                    <li>An amendment needs a reason and makes a new revision.</li>
+                  </ul>
+                </figcaption>
+              </figure>
+              <figure class="laptop-frame">
+                <div class="device-bar" aria-hidden="true">
+                  <i></i><i></i><i></i><span>5. Invoice it</span>
+                </div>
+                <a
+                  class="shot"
+                  href="/assets/screens/desk-08-invoicing.webp"
+                  aria-label="Tap to enlarge the Invoice it screen"
+                >
+                  <img
+                    src="/assets/screens/crop-invoicing.webp"
+                    width="1600"
+                    height="560"
+                    loading="lazy"
+                    alt="Compliar invoicing hub on sample data with amounts to raise, send and chase, and a list of completed jobs waiting to be invoiced"
+                    decoding="async"
+                  />
+                  <span class="shot-enlarge">Tap to enlarge</span>
+                </a>
+                <div class="laptop-base" aria-hidden="true"></div>
+                <figcaption>
+                  <strong>5. Invoice it</strong>
+                  <ul>
+                    <li>One hub for everything to raise, send and chase.</li>
+                    <li>Sending an invoice creates it in Xero, and CIS on the labour share and retention held back are worked out on the invoice.</li>
+                  </ul>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What an auditor will notice -->
+      <section
+        class="v2-section v2-white"
+        id="records"
+        aria-labelledby="records-title"
+      >
+        <div class="wrap story-grid">
+          <div class="story-copy">
+            <span class="v2-kicker">Records are the foundation</span>
+            <h2 class="v2-h2" id="records-title">
+              Every certificate is laid out to the standard it belongs to.
+            </h2>
+            <div class="story-prose">
+              <p>
+                Job management sits on top of the certificate system. Templates
+                follow the layout of the standards, so the fields an auditor or
+                customer looks for are where they expect them.
+              </p>
+            </div>
+            <p class="compliance-note">
+              Compliar keeps the records; your competent engineers and your
+              scheme remain responsible for the work and for the certificates
+              issued.
+              <a href="/features/#coverage-title">See every template →</a>
+            </p>
+          </div>
+
+          <div class="story-commitments">
+            <h3>What an auditor will notice</h3>
+            <ul class="v2-points">
+              <li>
+                <strong>Issued certificates can never be deleted</strong>
+                <span
+                  >Every edit to an issued certificate needs a reason, and the
+                  reason is logged in the job's event log with who made it and
+                  when.</span
+                >
+              </li>
+              <li>
+                <strong
+                  >Every device is an asset with its own test history</strong
+                >
+                <span
+                  >Each detector, luminaire, camera and circuit is a record on
+                  the site, so the last result and the one before it are a tap
+                  away.</span
+                >
+              </li>
+              <li>
+                <strong
+                  >Each site shows red, amber or green from real records</strong
+                >
+                <span
+                  >The colour comes from failed assets, open defects and overdue
+                  maintenance, not from a tick box. Your office is alerted when
+                  a site turns red, and your customers see the same status on
+                  their portal map.</span
+                >
+              </li>
+              <li>
+                <strong>Instruments fill in on the certificate</strong>
+                <span
+                  >The equipment register holds each tester with its serial
+                  number, calibration date and who holds it. The engineer's
+                  instruments fill in on the certificate, and calibration due
+                  dates are tracked.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security and data -->
+      <section
+        class="v2-section v2-white"
+        id="security-data"
+        aria-labelledby="security-data-title"
+      >
+        <div class="wrap">
+          <div class="v2-head">
+            <span class="v2-kicker">Security and data</span>
+            <h2 class="v2-h2" id="security-data-title">
+              Your records stay in your company.
+            </h2>
+          </div>
+          <ul class="security-strip">
+            <li>
+              <strong>Encrypted in transit and at rest</strong>
+              <span>Data is encrypted on the way in and while it is stored.</span>
+            </li>
+            <li>
+              <strong>Limited to your own company</strong>
+              <span
+                >Access inside the application is limited to your own company
+                by database-level controls.</span
+              >
+            </li>
+            <li>
+              <strong>UK company, registered with the ICO</strong>
+              <span
+                >COMPLIAR LTD is registered in England and Wales. ICO
+                registration ZC278853.</span
+              >
+            </li>
+          </ul>
+          <p class="v2-lead">
+            <a href="/privacy/#security">Read the security note in the privacy notice →</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="final-cta band">
+        <div class="wrap">
+          <div class="eyebrow">Your next job starts here</div>
+          <h2>One app. Every job, start to finish.</h2>
+          <p>
+            Book a demo and Keiran will walk through Compliar on a demo account. There is no contract.
+          </p>
+          <div class="final-ctas">
+            <a
+              class="btn btn-primary"
+              href="/contact/?subject=Demo+request"
+              data-demo-open
+              >Book a demo</a
+            ><a class="btn btn-ghost-on-navy" href="/getting-started/"
+              >How getting started works</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <a class="foot-brand" href="/"
+            ><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20 4H8L4 8V16L8 20H20V16H10L8 14V10L10 8H20V4Z"
+                fill="#cf6225"
+              /></svg
+            >Compliar</a
+          >
+          <p class="footer-intro">
+            One app for the whole job, from quote to invoice.<br />Job
+            management software for fire, security and electrical contractors.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h2>Compliar</h2>
+          <ul>
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/how-it-works/">How it works</a></li>
+            <li><a href="/certificates-only/">Certificates only</a></li>
+            <li><a href="/customer-portal/">Customer portal</a></li>
+            <li><a href="/integrations/">Integrations</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/faqs/">FAQs</a></li>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/switching-to-compliar/">Switching to Compliar</a></li>
+            <li><a href="/compare/">Compare software</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li>
+              <a
+                href="https://app.compliar.co.uk"
+                target="_blank"
+                rel="noopener"
+                aria-label="Sign in to the Compliar app (opens in a new tab)"
+                >Sign in ↗</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Trades</h2>
+          <ul>
+            <li><a href="/fire/">Compliar for fire</a></li>
+            <li><a href="/security/">Compliar for security</a></li>
+            <li><a href="/electrical/">Compliar for electrical</a></li>
+            <li>
+              <a href="/fire-alarm-certificate-software/"
+                >Fire detection and alarm certificates</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-maintenance-software/"
+                >Fire detection and alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/fire-alarm-design-software/"
+                >Fire detection and alarm design</a
+              >
+            </li>
+            <li>
+              <a href="/emergency-lighting-certificate-software/"
+                >Emergency lighting certificates</a
+              >
+            </li>
+            <li>
+              <a href="/eicr-and-electrical-certificate-software/"
+                >Electrical certificates</a
+              >
+            </li>
+            <li><a href="/pat-testing-software/">PAT testing</a></li>
+            <li>
+              <a href="/intruder-alarm-maintenance-software/"
+                >Intruder alarm maintenance</a
+              >
+            </li>
+            <li>
+              <a href="/cctv-commissioning-maintenance-software/">CCTV</a>
+            </li>
+            <li>
+              <a href="/access-control-door-entry-software/"
+                >Access control and door entry</a
+              >
+            </li>
+            <li>
+              <a href="/data-centre-critical-site-software/"
+                >Data centres and critical sites</a
+              >
+            </li>
+            <li><a href="/service-report-software/">Service reports</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Log books, tools &amp; guides</h2>
+          <ul>
+            <li>
+              <a href="/fire-log-book-software/">Digital fire log book</a>
+            </li>
+            <li><a href="/log-book/">Log book for property owners</a></li>
+            <li><a href="/fire-log-book-software/#stickers">Stickers</a></li>
+            <li>
+              <a href="/fire-alarm-battery-calculator/"
+                >Fire alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/intruder-alarm-battery-calculator/"
+                >Intruder alarm battery calculator</a
+              >
+            </li>
+            <li>
+              <a href="/time-and-cost-calculator/">Time and cost calculator</a>
+            </li>
+            <li><a href="/resources/">Guides and resources</a></li>
+            <li><a href="/sample-documents/">Sample certificates</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>Legal &amp; contact</h2>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms &amp; Conditions</a></li>
+            <li>
+              <a href="/privacy/#security">Security &amp; Data Protection</a>
+            </li>
+            <li><a href="/cookies/">Cookies</a></li>
+            <li hidden>
+              <button
+                type="button"
+                class="cookie-settings-link"
+                data-cookie-settings
+              >
+                Cookie settings
+              </button>
+            </li>
+            <li>
+              <a href="mailto:enquiry@compliar.co.uk">enquiry@compliar.co.uk</a>
+            </li>
+            <li><a href="/contact/">Book a demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap foot-bottom">
+        <span>© 2026 COMPLIAR LTD · Built in the UK</span
+        ><span
+          >COMPLIAR LTD is registered in England and Wales, company number
+          17519777, VAT number GB 532 0690 15. Registered office: 11 Wakefield
+          Drive, Endmoor, Kendal, LA8 0BF. ICO registration ZC278853.</span
+        >
+      </div>
+    </footer>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "abdf47c963bb43d086fd6fa762c45059"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
