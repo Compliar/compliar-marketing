@@ -92,8 +92,10 @@ test("only the comparison pages name accounting software other than Xero", () =>
 test("certificates only: prices, limits and demo wording", () => {
   const html = read("certificates-only", "index.html");
   const main = html.match(/<main[\s\S]*<\/main>/)[0].replace(/\s+/g, " ");
-  for (const text of ["£25", "£50", "50p per certificate", "75p", "Billed monthly", "PAT reports are not included", "You need signal to start a certificate", "You cannot sign up for this plan online yet", "Book a demo"])
+  for (const text of ["£25", "£50", "50p per certificate", "75p", "Billed monthly", "PAT reports are not included", "You need signal to start a certificate", "This plan is not open yet.", "Book a demo"])
     assert.ok(main.includes(text), text);
   assert.doesNotMatch(main, /buy now|sign up now|get started now|\/signup/i);
-  assert.match(read("pricing", "index.html"), /href="\/certificates-only\/"/);
+  assert.match(html.match(/name="description"\s+content="([^"]*)"/)[1], /not open yet/);
+  assert.match(read("pricing", "index.html"), /href="\/certificates-only\/"[\s\S]{0,250}Not open yet/);
+  assert.match(read("index.html"), /It is not open yet\.\s+<a href="\/certificates-only\/"/);
 });
