@@ -101,6 +101,10 @@ describe Compliar as compliance software.
 
 ## What this sheet does not cover
 
-Social handles, Search Console, and the app sign-in screen need work outside
-this repository. Until a UK company page exists, the site does not link to
-social accounts.
+Search Console and the app sign-in screen need work outside this repository.
+
+## Social pages
+
+- LinkedIn: https://www.linkedin.com/company/compliar-uk/ (never /company/compliar,
+  which is a different company)
+- Facebook: https://www.facebook.com/compliar

@@ -40,3 +40,31 @@ test("the homepage does not claim that every table can be exported", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.doesNotMatch(html, /every table/i);
 });
+
+function pages(dir = root) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (e.name === ".git" || e.name === "node_modules") return [];
+    const p = path.join(dir, e.name);
+    return e.isDirectory() ? pages(p) : e.name.endsWith(".html") ? [p] : [];
+  });
+}
+
+test("onboarding prices always say plus VAT, and nothing says real time", () => {
+  for (const file of pages()) {
+    const text = fs.readFileSync(file, "utf8").replace(/\s+/g, " ");
+    assert.doesNotMatch(text, /£195(?! \+ VAT)/, file);
+    assert.doesNotMatch(text, /real.?time/i, file);
+  }
+});
+
+test("every footer links Compliar's own LinkedIn and Facebook pages", () => {
+  for (const file of pages()) {
+    const html = fs.readFileSync(file, "utf8");
+    // linkedin.com/company/compliar is a different company.
+    assert.doesNotMatch(html, /linkedin\.com\/company\/compliar(?!-uk)/, file);
+    const footer = html.match(/<footer[\s\S]*<\/footer>/);
+    if (!footer) continue;
+    assert.ok(footer[0].includes('href="https://www.linkedin.com/company/compliar-uk/"'), file);
+    assert.ok(footer[0].includes('href="https://www.facebook.com/compliar"'), file);
+  }
+});
