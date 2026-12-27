@@ -52,7 +52,7 @@ function pages(dir = root) {
 test("onboarding prices always say plus VAT, and nothing says real time", () => {
   for (const file of pages()) {
     const text = fs.readFileSync(file, "utf8").replace(/\s+/g, " ");
-    assert.doesNotMatch(text, /(£|&pound;)195(?! \+ VAT)/, file);
+    assert.doesNotMatch(text, /(£|&pound;)195(?! (\+|plus) VAT)/, file);
     assert.doesNotMatch(text, /real.?time/i, file);
   }
 });
