@@ -110,3 +110,23 @@ test("the certificates only terms carry the same prices and limits, and agree wi
   assert.match(terms, /exported for 30 days after you close it and are then deleted/);
   assert.match(read("privacy", "index.html").replace(/\s+/g, " "), /export for 30 days after your subscription ends \(or, on the certificates only plan, after you close your account\) and is then deleted/);
 });
+
+test("compare pages: dated, sourced from the other company's own site, listed and in the sitemap", () => {
+  const index = read("compare", "index.html");
+  const sitemap = read("sitemap.xml");
+  for (const [slug, site] of [["simpro", "simprogroup.com"], ["commusoft", "commusoft.com"], ["bigchange", "bigchange.com"], ["servicem8", "servicem8.com"]]) {
+    const html = read("compare", slug, "index.html");
+    assert.match(html, /checked on 27 December 2026/);
+    const sources = html.match(/<h2>Sources<\/h2>[\s\S]*?<\/ul>/)[0];
+    const links = [...sources.matchAll(/<li><a href="https:\/\/([^/"]+)/g)].map((m) => m[1]);
+    assert.ok(links.length >= 2 && links.every((h) => h === site || h.endsWith(`.${site}`)), slug);
+    assert.ok(index.includes(`href="/compare/${slug}/"`), slug);
+    assert.ok(sitemap.includes(`https://compliar.co.uk/compare/${slug}/`), slug);
+  }
+});
+
+test("pricing leads with the plans; the log book and stickers come after everything else", () => {
+  const html = read("pricing", "index.html");
+  const at = ["seatCalc", "certificates-only", "onboarding", "extras-title", "log-book", "qr-stickers"].map((id) => html.indexOf(`id="${id}"`));
+  assert.ok(at.every((n, i) => n > 0 && (i === 0 || n > at[i - 1])), at.join());
+});
