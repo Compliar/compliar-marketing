@@ -40,7 +40,7 @@ test("homepage hero uses the short outcome headline", () => {
 
 test("published seat prices stay unchanged", () => {
   const html = fs.readFileSync(path.join(root, "pricing", "index.html"), "utf8");
-  for (const price of ["£15", "£29", "£65", "£95", "£4"]) {
+  for (const price of ["£29", "£65", "£95", "£4"]) {
     assert.match(html, new RegExp(price.replace("£", "£")));
   }
 });

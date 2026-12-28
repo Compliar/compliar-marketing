@@ -1,5 +1,5 @@
 (() => {
-  const lists = [...document.querySelectorAll(".price-grid-four .price-card .price-list")];
+  const lists = [...document.querySelectorAll(".price-grid:not(.price-grid-pair) .price-card .price-list")];
   lists.forEach((list) => {
     const items = [...list.children];
     if (items.length <= 5) return;

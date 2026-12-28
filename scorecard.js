@@ -62,7 +62,7 @@ const QUESTIONS = Object.freeze([
     id: "software-spend",
     text: "Do you know what you pay each month, in total, for all your software?",
     closes:
-      "One app, priced per user: from £15 a month plus VAT, which is about 50p a day.",
+      "One app, priced per user: from £29 a month plus VAT, which is about £1 a day.",
   },
 ]);
 
