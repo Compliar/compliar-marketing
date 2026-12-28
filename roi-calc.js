@@ -4,7 +4,6 @@
 // A month is averaged as 52 weeks / 12 months.
 
 const SEAT_PRICES = Object.freeze({
-  lite: Object.freeze({ name: "Lite", monthly: 15 }),
   field: Object.freeze({ name: "Field", monthly: 29 }),
   office: Object.freeze({ name: "Office", monthly: 65 }),
   design: Object.freeze({ name: "Design", monthly: 95 }),

@@ -60,12 +60,12 @@ test("mixed seats: default mix, overridden mix, and same-tier merging", () => {
   assert.equal(m.seatLines[0].count, 5);
   assert.equal(m.subscriptionPerMonth, 5 * 95);
 
-  // Lite is its own seat at £15, and billing is monthly only.
+  // Lite is no longer sold: asking for it gets the default seat. Billing is monthly only.
   const l = calcRoi({ ...base, engineers: 4, officeUsers: 1, engineerSeat: "lite" });
-  assert.equal(l.subscriptionPerMonth, 4 * 15 + 65);
+  assert.equal(l.subscriptionPerMonth, 4 * 29 + 65);
   assert.deepEqual(
     l.seatLines.map((x) => [x.name, x.count]),
-    [["Lite", 4], ["Office", 1]]
+    [["Field", 4], ["Office", 1]]
   );
   assert.equal("subscriptionBilledPerYear" in l, false);
   assert.equal("billing" in l.inputs, false);
@@ -133,7 +133,7 @@ test("money is rounded to pence, including halves and negatives", () => {
 test("yearly figures are exactly 12 x the monthly figures", () => {
   const cases = [
     base,
-    { ...base, engineerSeat: "lite" },
+    { ...base, engineerSeat: "office" },
     { ...base, engineers: 13, officeUsers: 4, certsPerEngineerPerWeek: 9.5, minutesToday: 41, minutesWithCompliar: 17, hourlyCost: 31.4 },
     { ...base, engineers: 1, officeUsers: 2, minutesToday: 5, minutesWithCompliar: 25, engineerSeat: "design" },
   ];
