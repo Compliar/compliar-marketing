@@ -5,10 +5,30 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 
-test("/signup/ redirects to the demo booking page", () => {
-  const html = fs.readFileSync(path.join(root, "signup", "index.html"), "utf8");
-  assert.match(html, /url=\/contact\/\?subject=Demo\+request/);
-  assert.match(html, /noindex/);
+test("/signup/ and /sign-up/ go to the app's sign-up page", () => {
+  for (const p of ["signup", "sign-up"]) {
+    const html = fs.readFileSync(path.join(root, p, "index.html"), "utf8");
+    assert.match(html, /url=https:\/\/app\.compliar\.co\.uk\/signup"/);
+    assert.match(html, /noindex/);
+  }
+});
+
+test("the free trial is the first button and a demo the second; certificates only has its own", () => {
+  for (const file of pages()) {
+    const html = fs.readFileSync(file, "utf8");
+    const rel = path.relative(root, file);
+    // Every link to the app's sign-up page says which plan it is for, so nobody starts the wrong kind of account.
+    for (const [href] of html.matchAll(/https:\/\/app\.compliar\.co\.uk\/signup[^"<\s]*/g))
+      if (!/^(signup|sign-up)\//.test(rel)) assert.match(href, /\?plan=(trial|certs)$/, rel);
+    const header = html.match(/<header[\s\S]*?<\/header>/);
+    // The log book only account and the contact page still start with a conversation.
+    if (!header || ["log-book/index.html", "contact/index.html"].includes(rel)) continue;
+    const plan = rel === "certificates-only/index.html" ? "certs" : "trial";
+    assert.equal(header[0].split(`signup?plan=${plan}`).length, 3, rel);
+    assert.ok(header[0].includes("Book a demo"), rel);
+  }
+  const faqs = fs.readFileSync(path.join(root, "faqs", "index.html"), "utf8");
+  assert.doesNotMatch(faqs, /self-serve sign-up|we set up your account and invite you/i);
 });
 
 test("homepage hero uses the short outcome headline", () => {
