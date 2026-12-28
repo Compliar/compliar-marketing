@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const read = (...p) => fs.readFileSync(path.join(root, ...p), "utf8");
-const SIGN_UP = "https://app.compliar.co.uk/signup";
+const SIGN_UP = "https://app.compliar.co.uk/signup?plan=certs";
 const DEEPER = ["how-it-works", "fire", "security", "electrical", "customer-portal", "integrations", "certificates-only"];
 
 function htmlFiles(dir = root) {
