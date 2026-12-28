@@ -88,11 +88,13 @@ describe Compliar as compliance software.
 
 - Lead with the outcome and who it is for
 - Footer line: “One app for the whole job, from quote to invoice.”
-- Primary action: Book a demo
-- Secondary actions: See how it works, See pricing
-- The certificates only plan is the one thing this site asks people to sign up
-  for themselves, at https://app.compliar.co.uk/signup. Everything else starts
-  with a demo, and this site's own `/signup` goes to the demo booking page
+- Primary action: Start free trial, to `https://app.compliar.co.uk/signup?plan=trial`
+- Secondary actions: Book a demo, See how it works, See pricing
+- On the certificates only pages the button says Sign up and goes to
+  `https://app.compliar.co.uk/signup?plan=certs`. Always give the plan in the
+  link, so nobody starts the wrong kind of account
+- One free trial and one set of free certificates for each business
+- The log book only account has no online sign-up: its button is Book a demo
 - Certificates only prices, limits and terms must match the app
   (`src/lib/cert-credits.ts` there) and section 3C of `/terms/`
 - Certificates and log books keep their own branding, templates, wording and
