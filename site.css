@@ -2040,6 +2040,27 @@ header.nav {
   font-size: 0.8rem;
   max-width: 29ch;
 }
+.foot-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.foot-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #cf6225;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.foot-social a:hover,
+.foot-social a:focus-visible {
+  background: #cf6225;
+}
 .foot-col h2 {
   font-size: 0.7rem;
   letter-spacing: 0.05em;
