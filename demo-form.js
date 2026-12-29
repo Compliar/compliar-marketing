@@ -19,7 +19,7 @@
       const lastname = parts.join(" ");
       const note = [
         payload.site_log_book_only !== "No" ? payload.site_log_book_only : "",
-        "Phone: " + payload.phone,
+        payload.phone ? "Phone: " + payload.phone : "",
         payload.engineers_from_calculator
           ? "Field engineers (from the calculator): " +
             payload.engineers_from_calculator
@@ -325,8 +325,8 @@
             <input id="df-company-${id}" name="company" type="text" autocomplete="organization" placeholder="Harbourview Fire & Security Ltd" required />
           </div>
           <div>
-            <label for="df-phone-${id}">Phone *</label>
-            <input id="df-phone-${id}" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 07700 900123" required />
+            <label for="df-phone-${id}">Phone (optional)</label>
+            <input id="df-phone-${id}" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 07700 900123" />
           </div>
           <div>
             <label for="df-email-${id}">Work email *</label>
