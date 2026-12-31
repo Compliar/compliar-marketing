@@ -99,10 +99,10 @@
         "offers": {
           "@type": "AggregateOffer",
           "lowPrice": "29.00",
-          "highPrice": "95.00",
+          "highPrice": "45.00",
           "priceCurrency": "GBP",
-          "offerCount": "3",
-          "description": "Plus VAT. Per user: Field £29, Office £65, Design £95 a month, or £290, £650, £950 a year. Site log book £4 + VAT per site per year, added to any plan or taken on its own with no per-user plan. Book a demo.",
+          "offerCount": "2",
+          "description": "Plus VAT. Per user: Field £29, Office £45 a month, or £290, £450 a year. Site log book £4 + VAT per site per year, added to any plan or taken on its own with no per-user plan. Book a demo.",
           "offers": [
             {
               "@type": "Offer",
@@ -121,23 +121,10 @@
               "@type": "Offer",
               "name": "Office plan",
               "priceCurrency": "GBP",
-              "price": "65.00",
+              "price": "45.00",
               "priceSpecification": {
                 "@type": "UnitPriceSpecification",
-                "price": "65.00",
-                "priceCurrency": "GBP",
-                "unitText": "per user per month",
-                "valueAddedTaxIncluded": false
-              }
-            },
-            {
-              "@type": "Offer",
-              "name": "Design plan",
-              "priceCurrency": "GBP",
-              "price": "95.00",
-              "priceSpecification": {
-                "@type": "UnitPriceSpecification",
-                "price": "95.00",
+                "price": "45.00",
                 "priceCurrency": "GBP",
                 "unitText": "per user per month",
                 "valueAddedTaxIncluded": false
@@ -262,8 +249,7 @@
               <h2>Job system</h2>
               <div class="hp-price"><strong>£29</strong><span>per user per month, plus VAT</span></div>
               <p>
-                For running the work from quote to invoice. Give each person a
-                Field, Office or Design seat.
+                For running the work from quote to invoice. Give each person a Field or Office seat.
               </p>
               <ul>
                 <li>Certificates included, with no charge for each one</li>
@@ -281,13 +267,13 @@
               <h2>A seat for each person.</h2>
               <p>
                 Mix seats across your team and change them when you need to.
-                Each seat includes everything in the one before it.
+                Office includes everything in Field.
               </p>
             </div>
             <p class="billing-status">
               Prices per user. Pay for a year at once and it costs 10 months, not 12.
             </p>
-            <div class="price-grid">
+            <div class="price-grid price-grid-pair">
             <div class="price-card">
               <div class="price-name">Field</div>
               <div class="price-for">For engineers: the working day, from quote to certificate.</div>
@@ -556,13 +542,13 @@
             </div>
             <div class="price-card price-card-highlight">
               <div class="price-name">Office</div>
-              <div class="price-for">For the people who plan, buy and bill.</div>
+              <div class="price-for">For the people who plan, draw, buy and bill.</div>
               <div class="plan-price">
                 <div class="price-cta-line">
-                  <span class="plan-amount">£65</span
+                  <span class="plan-amount">£45</span
                   ><span class="plan-period"> + VAT /user/month</span>
                 </div>
-                <p class="plan-year" style="margin: 6px 0 0; font-weight: 600">or £650 + VAT a year, 2 months free</p>
+                <p class="plan-year" style="margin: 6px 0 0; font-weight: 600">or £450 + VAT a year, 2 months free</p>
               </div>
               <ul class="price-list">
                 <li>
@@ -575,6 +561,17 @@
                       stroke-linejoin="round"
                     /></svg
                   >Everything in Field
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >Design editor: floor, zone and as-fitted plans, wiring and schematics
                 </li>
                 <li>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -710,63 +707,6 @@
                 </li>
               </ul>
             </div>
-            <div class="price-card">
-              <div class="price-name">Design</div>
-              <div class="price-for">For designers who draw the system.</div>
-              <div class="plan-price">
-                <div class="price-cta-line">
-                  <span class="plan-amount">£95</span
-                  ><span class="plan-period"> + VAT /user/month</span>
-                </div>
-                <p class="plan-year" style="margin: 6px 0 0; font-weight: 600">or £950 + VAT a year, 2 months free</p>
-              </div>
-              <ul class="price-list">
-                <li>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M4 12l5 5L20 6"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg
-                  >Everything in Office
-                </li>
-                <li>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M4 12l5 5L20 6"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg
-                  >CAD drawings
-                </li>
-                <li>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M4 12l5 5L20 6"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg
-                  >Zone plans and as-fitted plans
-                </li>
-                <li>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M4 12l5 5L20 6"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg
-                  >Wiring and schematics
-                </li>
-              </ul>
-            </div>
             </div>
             <p class="section-cta">
               <a class="btn btn-primary" href="https://app.compliar.co.uk/signup?plan=trial">Start free trial</a>
@@ -776,7 +716,7 @@
           <div class="ai-box" id="ai">
             <h2>AI suggests. You decide.</h2>
             <p>
-              Field, Office and Design seats include AI help. It can write up
+              Field and Office seats include AI help. It can write up
               rough site notes, suggest wording for a defect, and point out blanks or
               answers that disagree before you issue a certificate.
             </p>
@@ -815,16 +755,7 @@
                   min="0"
                   max="500"
                   value="2"
-                  data-price="65"
-              /></label>
-              <label
-                >Design seats<input
-                  type="number"
-                  inputmode="numeric"
-                  min="0"
-                  max="500"
-                  value="1"
-                  data-price="95"
+                  data-price="45"
               /></label>
             </div>
             <div
@@ -834,7 +765,7 @@
               aria-atomic="true"
             >
               <div>
-                <span class="big" id="scMain">£370</span>
+                <span class="big" id="scMain">£235</span>
                 <span id="scMainLabel">+ VAT a month</span>
               </div>
               <p id="scNote">
@@ -924,9 +855,7 @@
               <h2 id="onboarding-title">Want a hand setting up?</h2>
               <p>
                 We can set up your account, bring your customers, sites and
-                assets across, and get your engineers started. It costs from
-                £195 + VAT, quoted for your business and agreed before anything
-                starts.
+                assets across, and get your engineers started. It is free when you pay yearly for up to 5 users. Otherwise it costs from £195 + VAT, quoted for your business and agreed before anything starts.
               </p>
               <p class="onboarding-note">
                 Happy to do it yourself? Sign up and
@@ -940,7 +869,7 @@
                 data-demo-open
                 >Book a demo</a
               >
-              <span>Your onboarding quote follows the demo.</span>
+              <span>We agree the set-up with you after the demo.</span>
             </div>
           </section>
 
@@ -960,7 +889,7 @@
                 </tr>
                 <tr>
                   <td>Customer portal</td>
-                  <td>Included with Field, Office and Design. £1 + VAT per site per year with Log books on their own</td>
+                  <td>Included with Field, Office and Log books</td>
                 </tr>
                 <tr>
                   <td>Subcontractor login</td>
@@ -972,7 +901,7 @@
                 </tr>
                 <tr>
                   <td>Help setting up</td>
-                  <td>From £195 + VAT, quoted</td>
+                  <td>Free on yearly plans for up to 5 users. Otherwise from £195 + VAT, quoted</td>
                 </tr>
               </tbody>
             </table>
@@ -983,7 +912,7 @@
             </p>
           </div>
             <p class="price-note" id="yearly">
-              <strong>Paying yearly: £290 for Field, £650 for Office and £950 for Design, per user, plus VAT.</strong>
+              <strong>Paying yearly: £290 for Field and £450 for Office, per user, plus VAT.</strong>
               You choose monthly or yearly when you subscribe, and a year is paid up front. Users you add part way
               through are charged for the rest of that year. If you cancel, you keep access until the year ends and
               the rest isn't refunded.
@@ -1057,13 +986,12 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     /></svg
-                  >Clients can see their own log books online, with the portal add-on at £1 + VAT per site per year
+                  >Customer portal included, so clients can see their own log books online
                 </li>
               </ul>
               <p class="price-note">
                 For UK sites. Log books on their own have no free trial and we
-                set the account up with you. The portal add-on does not
-                include jobs, quotes or invoices.
+                set the account up with you. The portal with log books on their own does not include jobs, quotes or invoices.
               </p>
               <a class="btn btn-primary" href="/contact/?subject=Demo+request&amp;need=logbook" data-demo-open data-logbook-only aria-label="Book a demo of Log books">Book a demo</a>
               <a class="text-link" href="/log-book/">More about log books on their own →</a>

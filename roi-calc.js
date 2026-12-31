@@ -5,8 +5,7 @@
 
 const SEAT_PRICES = Object.freeze({
   field: Object.freeze({ name: "Field", monthly: 29 }),
-  office: Object.freeze({ name: "Office", monthly: 65 }),
-  design: Object.freeze({ name: "Design", monthly: 95 }),
+  office: Object.freeze({ name: "Office", monthly: 45 }),
 });
 
 // Optional, separate, never included in the net figure.
