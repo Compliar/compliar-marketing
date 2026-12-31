@@ -93,20 +93,20 @@ test("only the comparison pages name accounting software other than Xero", () =>
 test("certificates only: prices, limits, terms and the app's sign-up page", () => {
   const html = read("certificates-only", "index.html");
   const main = html.match(/<main[\s\S]*<\/main>/)[0].replace(/\s+/g, " ");
-  for (const text of ["£25", "£50", "50p per certificate", "75p", "Billed monthly", "PAT reports are not included", "You need signal to start a certificate", "Your first 3 certificates are free", "no 30-day free trial", "Book a demo", 'href="/terms/#certificates-only"', `href="${SIGN_UP}"`])
+  for (const text of ["75p", "£19", "£5 plus VAT a month", "Billed monthly", "PAT reports are not included", "You need signal to start a certificate", "Your first 3 certificates are free", "no 30-day free trial", "Book a demo", 'href="/terms/#certificates-only"', `href="${SIGN_UP}"`])
     assert.ok(main.includes(text), text);
   const section = read("pricing", "index.html").match(/<section[^>]*id="certificates-only"[\s\S]*?<\/section>/)[0].replace(/\s+/g, " ");
-  for (const text of ["£25", "£50", "75p", "first 3 certificates are free", "No monthly fee", 'href="/terms/#certificates-only"', `href="${SIGN_UP}"`])
+  for (const text of ["75p", "£19", "first 3 certificates are free", "No monthly fee", 'href="/terms/#certificates-only"', `href="${SIGN_UP}"`])
     assert.ok(section.includes(text), text);
   for (const page of [html, read("pricing", "index.html"), read("index.html")]) assert.doesNotMatch(page, /not open yet/i);
 });
 
 test("the certificates only terms carry the same prices and limits, and agree with the privacy policy", () => {
   const terms = read("terms", "index.html").match(/<h2 id="certificates-only">[\s\S]*?(?=<h2>4\.)/)[0].replace(/\s+/g, " ");
-  for (const text of ["50 for &pound;25 plus VAT or 100 for &pound;50 plus VAT", "75p each plus VAT", "3 free certificates", "within 14 days", "7 days later", "up to 25 certificates", "30 days' notice", "businesses only", "&pound;19 plus VAT a month", "&pound;5 plus VAT a month", "up to 200 AI uses"])
+  for (const text of ["75p each plus VAT", "3 free certificates", "7 days later", "up to 25 certificates", "30 days' notice", "businesses only", "&pound;19 plus VAT a month", "&pound;5 plus VAT a month", "up to 200 AI uses"])
     assert.ok(terms.includes(text), text);
   assert.doesNotMatch(terms, /\[D\d\]|guarantee|compliant|certified|approved/i);
-  assert.equal((terms.match(/<li>/g) || []).length, 24);
+  assert.equal((terms.match(/<li>/g) || []).length, 20);
   assert.match(terms, /exported for 30 days after you close it and are then deleted/);
   assert.match(read("privacy", "index.html").replace(/\s+/g, " "), /export for 30 days after your subscription ends \(or, on the certificates only plan, after you close your account\) and is then deleted/);
 });
@@ -129,4 +129,9 @@ test("pricing leads with the plans; the log book and stickers come after everyth
   const html = read("pricing", "index.html");
   const at = ["seatCalc", "certificates-only", "onboarding", "extras-title", "log-book", "qr-stickers"].map((id) => html.indexOf(`id="${id}"`));
   assert.ok(at.every((n, i) => n > 0 && (i === 0 || n > at[i - 1])), at.join());
+});
+
+test("certificate packs are not offered anywhere", () => {
+  for (const file of htmlFiles())
+    assert.doesNotMatch(fs.readFileSync(file, "utf8").replace(/\s+/g, " "), /\b50p\b|packs? of (50|100)|in a pack|your (next )?packs?\b/i, path.relative(root, file));
 });
