@@ -127,7 +127,7 @@
               "name": "How do I calculate the battery size for an intruder alarm?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Multiply the standby current by the standby hours, add the alarm current multiplied by the sounding time in hours, then add a safety margin for battery ageing and temperature. This calculator uses a 25% margin and rounds up to the next common 12V battery size. It shows the working so you can check it."
+                "text": "Multiply the standby current by the standby hours, add the alarm current multiplied by the sounding time in hours, then add a safety margin for battery ageing and temperature. This calculator uses a 25% margin, allows more when the alarm current is high for the battery, and rounds up to the next common 12V battery size. It shows the working so you can check it."
               }
             },
             {
@@ -423,11 +423,11 @@
               <div class="calc-result">
                 <div class="lbl">
                   Recommended battery<span class="need" id="needOut"
-                    >Calculated: 2.50 Ah</span
+                    >Calculated: 2.69 Ah</span
                   >
                 </div>
                 <div>
-                  <span class="out" id="sizeOut">2.6</span
+                  <span class="out" id="sizeOut">3.2</span
                   ><span class="unit">Ah</span>
                 </div>
               </div>
@@ -461,9 +461,16 @@
             </p>
             <p>
               <strong
-                >Capacity (Ah) = 1.25 × (standby current × standby hours + alarm
-                current × sounding hours)</strong
+                >Capacity (Ah) = 1.25 × (standby current × standby hours + D ×
+                alarm current × sounding hours)</strong
               >, with currents in amps.
+            </p>
+            <p>
+              D allows for a battery giving less than its rated capacity when it
+              is discharged quickly. The calculator first works the sum out with
+              D = 1. If a twentieth of that answer is less than the alarm
+              current, it uses D = 1.75 instead. The Compliar app does the same
+              sum.
             </p>
             <h3>Standby time by grade</h3>
             <p>
@@ -478,14 +485,17 @@
             <p>
               Standby current 150 mA (0.15 A), Grade 2 standby of 12 hours,
               alarm current 0.8 A sounding for 15 minutes (0.25 h): 1.25 × (0.15
-              × 12 + 0.8 × 0.25) = 1.25 × 2.0 = 2.5 Ah. The next common battery
-              size up is 2.6 Ah.
+              × 12 + 0.8 × 0.25) = 2.5 Ah with D = 1. A twentieth of that is
+              0.125 A, which is less than the 0.8 A alarm current, so D is 1.75:
+              1.25 × (0.15 × 12 + 1.75 × 0.8 × 0.25) = 2.69 Ah. The next common
+              battery size up is 3.2 Ah.
             </p>
             <h3>Common battery sizes</h3>
             <p>
               The calculator rounds up to 1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5,
-              7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20 or 24 Ah. Check the power supply's maximum battery
-              size and charging current before fitting a bigger one.
+              7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20 or 24 Ah. Check the
+              power supply's maximum battery size and charging current before
+              fitting a bigger one.
             </p>
           </div>
         </div>
@@ -541,8 +551,9 @@
                 Multiply the standby current by the standby hours, add the alarm
                 current multiplied by the sounding time in hours, then add a
                 safety margin for battery ageing and temperature. This
-                calculator uses a 25% margin and rounds up to the next common
-                12V battery size. It shows the working so you can check it.
+                calculator uses a 25% margin, allows more when the alarm current
+                is high for the battery, and rounds up to the next common 12V
+                battery size. It shows the working so you can check it.
               </p>
             </details>
             <details class="faq-item">
@@ -789,17 +800,9 @@
         >
       </div>
     </footer>
+    <!-- The same sum and size list as the fire calculator and the app: one file, so they cannot drift apart. -->
+    <script src="/fire-alarm-battery-calculator/battery.js"></script>
     <script>
-      function pickSize(c) {
-        var s = [
-          1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5, 7, 7.2, 8, 9, 10, 12, 14, 15, 17,
-          18, 20, 24,
-        ];
-        for (var i = 0; i < s.length; i++) {
-          if (s[i] >= c) return s[i];
-        }
-        return null;
-      }
       function calcBattery() {
         var iq = parseFloat(document.getElementById("iq").value);
         var ia = parseFloat(document.getElementById("ia").value);
@@ -812,8 +815,14 @@
         document.getElementById("standbyContext").textContent =
           standby.options[standby.selectedIndex].text;
         var iqA = iq / 1000;
-        var need = 1.25 * (sb * iqA + ia * al);
-        var size = pickSize(need);
+        var result = window.CompliarBattery.batterySizing({
+          i1A: iqA,
+          t1h: sb,
+          i2A: ia,
+          t2h: al,
+        });
+        var need = result.cmin;
+        var size = result.size;
         document.getElementById("needOut").textContent =
           "Calculated: " + need.toFixed(2) + " Ah";
         document.getElementById("sizeOut").textContent =
@@ -824,12 +833,18 @@
           " h × " +
           iqA.toFixed(3) +
           " A + " +
+          result.d +
+          " × " +
           ia.toFixed(1) +
           " A × " +
           al.toFixed(3) +
           " h) = " +
           need.toFixed(2) +
           " Ah.";
+        if (result.d !== 1) {
+          work +=
+            " The alarm part is multiplied by 1.75 because the alarm current is high for a battery this size.";
+        }
         if (size === null) {
           work += " Above 24 Ah: use a larger power supply or split the load.";
         }
