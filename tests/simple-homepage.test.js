@@ -103,10 +103,10 @@ test("certificates only: prices, limits, terms and the app's sign-up page", () =
 
 test("the certificates only terms carry the same prices and limits, and agree with the privacy policy", () => {
   const terms = read("terms", "index.html").match(/<h2 id="certificates-only">[\s\S]*?(?=<h2>4\.)/)[0].replace(/\s+/g, " ");
-  for (const text of ["50 for &pound;25 plus VAT or 100 for &pound;50 plus VAT", "75p each plus VAT", "3 free certificates", "within 14 days", "7 days later", "up to 25 certificates", "30 days' notice", "businesses only"])
+  for (const text of ["50 for &pound;25 plus VAT or 100 for &pound;50 plus VAT", "75p each plus VAT", "3 free certificates", "within 14 days", "7 days later", "up to 25 certificates", "30 days' notice", "businesses only", "&pound;19 plus VAT a month", "&pound;5 plus VAT a month", "up to 200 AI uses"])
     assert.ok(terms.includes(text), text);
   assert.doesNotMatch(terms, /\[D\d\]|guarantee|compliant|certified|approved/i);
-  assert.equal((terms.match(/<li>/g) || []).length, 18);
+  assert.equal((terms.match(/<li>/g) || []).length, 24);
   assert.match(terms, /exported for 30 days after you close it and are then deleted/);
   assert.match(read("privacy", "index.html").replace(/\s+/g, " "), /export for 30 days after your subscription ends \(or, on the certificates only plan, after you close your account\) and is then deleted/);
 });
