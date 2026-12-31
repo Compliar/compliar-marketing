@@ -5,12 +5,12 @@ import battery from "../fire-alarm-battery-calculator/battery.js";
 const { batterySizing, pickSize } = battery;
 const vectors = [
   { i1A: 0.02, t1h: 24, i2A: 0.2, t2h: 0.5, d: 1.75, cmin: 0.81875, shown: "0.82", size: 1.2 },
-  { i1A: 0.125, t1h: 24, i2A: 0.45, t2h: 0.5, d: 1.75, cmin: 4.2421875, shown: "4.24", size: 5 },
+  { i1A: 0.125, t1h: 24, i2A: 0.45, t2h: 0.5, d: 1.75, cmin: 4.2421875, shown: "4.24", size: 4.5 },
   { i1A: 0.18, t1h: 24, i2A: 1.2, t2h: 0.5, d: 1.75, cmin: 6.7125, shown: "6.71", size: 7 },
   { i1A: 0.18, t1h: 72, i2A: 1.2, t2h: 0.5, d: 1.75, cmin: 17.5125, shown: "17.51", size: 18 },
   { i1A: 0.5, t1h: 24, i2A: 0.3, t2h: 0.5, d: 1, cmin: 15.1875, shown: "15.19", size: 17 },
   { i1A: 0.36, t1h: 24, i2A: 0.75, t2h: 0.5, d: 1.75, cmin: 11.6203125, shown: "11.62", size: 12 },
-  { i1A: 1.25, t1h: 6, i2A: 0.5, t2h: 1, d: 1, cmin: 10, shown: "10.00", size: 12 },
+  { i1A: 1.25, t1h: 6, i2A: 0.5, t2h: 1, d: 1, cmin: 10, shown: "10.00", size: 10 },
 ];
 
 for (const vector of vectors) {
@@ -28,29 +28,29 @@ for (const vector of vectors) {
 }
 
 test("pickSize compares the unrounded capacity and includes every listed size", () => {
-  for (const size of [1.2, 2.1, 2.3, 3.2, 4, 5, 7, 7.2, 9, 12, 17, 18, 24, 38, 65, 100, 120]) {
+  for (const size of [1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5, 7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20, 24, 38, 65, 100, 120]) {
     assert.equal(pickSize(size), size);
   }
   // A small load now gets a small battery instead of being rounded up to 7 Ah.
   assert.equal(pickSize(0.82), 1.2);
   assert.equal(pickSize(1.21), 2.1);
-  assert.equal(pickSize(2.5), 3.2);
+  assert.equal(pickSize(2.5), 2.6);
   assert.equal(pickSize(3.21), 4);
-  assert.equal(pickSize(4.5), 5);
+  assert.equal(pickSize(4.51), 5);
   assert.equal(pickSize(5.01), 7);
   assert.equal(pickSize(7.01), 7.2);
-  assert.equal(pickSize(7.21), 9);
+  assert.equal(pickSize(7.21), 8);
   assert.equal(pickSize(17.51), 18);
-  assert.equal(pickSize(18.01), 24);
+  assert.equal(pickSize(18.01), 20);
   assert.equal(pickSize(24.01), 38);
-  assert.equal(pickSize(12.0001), 17);
+  assert.equal(pickSize(12.0001), 14);
   assert.equal(pickSize(120.01), null);
 });
 
 test("batterySizing keeps precision when selecting a size", () => {
   const result = batterySizing({ i1A: 0.400001, t1h: 24, i2A: 0, t2h: 0.5 });
   assert.equal(result.cmin.toFixed(2), "12.00");
-  assert.equal(result.size, 17);
+  assert.equal(result.size, 14);
 });
 
 test("a capacity above the largest size has no recommendation", () => {
