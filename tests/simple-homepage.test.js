@@ -135,3 +135,12 @@ test("certificate packs are not offered anywhere", () => {
   for (const file of htmlFiles())
     assert.doesNotMatch(fs.readFileSync(file, "utf8").replace(/\s+/g, " "), /\b50p\b|packs? of (50|100)|in a pack|your (next )?packs?\b/i, path.relative(root, file));
 });
+
+test("log books are opened in the app; the QR sticker is only a quick way in", () => {
+  for (const file of htmlFiles()) {
+    const text = fs.readFileSync(file, "utf8").replace(/\s+/g, " ");
+    const rel = path.relative(root, file);
+    assert.doesNotMatch(text, /team scan it, sign in|opened from a QR|opens from a QR|QR log books?|scan the QR sticker to (open|log)|A QR code or sticker on site opens|>Scan to open</i, rel);
+  }
+  assert.match(read("index.html").replace(/\s+/g, " "), /log book for each site, opened in the app or from a QR sticker/);
+});
