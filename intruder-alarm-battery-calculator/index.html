@@ -427,7 +427,7 @@
                   >
                 </div>
                 <div>
-                  <span class="out" id="sizeOut">3.2</span
+                  <span class="out" id="sizeOut">2.6</span
                   ><span class="unit">Ah</span>
                 </div>
               </div>
@@ -479,12 +479,13 @@
               Standby current 150 mA (0.15 A), Grade 2 standby of 12 hours,
               alarm current 0.8 A sounding for 15 minutes (0.25 h): 1.25 × (0.15
               × 12 + 0.8 × 0.25) = 1.25 × 2.0 = 2.5 Ah. The next common battery
-              size up is 3.2 Ah.
+              size up is 2.6 Ah.
             </p>
             <h3>Common battery sizes</h3>
             <p>
-              The calculator rounds up to 1.2, 2.1, 2.3, 3.2, 4, 5, 7, 7.2, 9,
-              12, 17, 18, 24 or 38 Ah. Check the power supply's maximum battery
+              The calculator rounds up to 1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5,
+              7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20, 24, 38, 65, 100 or 120
+              Ah. Check the power supply's maximum battery
               size and charging current before fitting a bigger one.
             </p>
           </div>
@@ -791,7 +792,10 @@
     </footer>
     <script>
       function pickSize(c) {
-        var s = [1.2, 2.1, 2.3, 3.2, 4, 5, 7, 7.2, 9, 12, 17, 18, 24, 38];
+        var s = [
+          1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5, 7, 7.2, 8, 9, 10, 12, 14, 15, 17,
+          18, 20, 24, 38, 65, 100, 120,
+        ];
         for (var i = 0; i < s.length; i++) {
           if (s[i] >= c) return s[i];
         }
@@ -814,7 +818,7 @@
         document.getElementById("needOut").textContent =
           "Calculated: " + need.toFixed(2) + " Ah";
         document.getElementById("sizeOut").textContent =
-          size === null ? "Above 38" : size;
+          size === null ? "Above 120" : size;
         var work =
           "Capacity = 1.25 × (" +
           sb +
@@ -828,7 +832,7 @@
           need.toFixed(2) +
           " Ah.";
         if (size === null) {
-          work += " Above 38 Ah: use a larger power supply or split the load.";
+          work += " Above 120 Ah: use a larger power supply or split the load.";
         }
         document.getElementById("workOut").textContent = work;
       }

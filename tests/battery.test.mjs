@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import battery from "../fire-alarm-battery-calculator/battery.js";
@@ -58,4 +59,13 @@ test("a capacity above the largest size has no recommendation", () => {
   assert.ok(result.cmin > 120);
   assert.equal(result.size, null);
   assert.equal(result.aboveMax, true);
+});
+
+test("the intruder calculator offers the same sizes as the fire one", () => {
+  const page = readFileSync(new URL("../intruder-alarm-battery-calculator/index.html", import.meta.url), "utf8");
+  const code = readFileSync(new URL("../fire-alarm-battery-calculator/battery.js", import.meta.url), "utf8");
+  const list = (text, start) => text.split(start)[1].split("]")[0].split(",").map(Number).filter(Boolean);
+  const fire = list(code, "const sizes = [");
+  assert.equal(fire[0], 1.2);
+  assert.deepEqual(list(page, "var s = ["), fire);
 });
