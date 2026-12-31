@@ -140,7 +140,7 @@ test("log books are opened in the app; the QR sticker is only a quick way in", (
   for (const file of htmlFiles()) {
     const text = fs.readFileSync(file, "utf8").replace(/\s+/g, " ");
     const rel = path.relative(root, file);
-    assert.doesNotMatch(text, /team scan it, sign in|opened from a QR|opens from a QR|QR log books?|scan the QR sticker to (open|log)|A QR code or sticker on site opens/i, rel);
+    assert.doesNotMatch(text, /team scan it, sign in|opened from a QR|opens from a QR|QR log books?|scan the QR sticker to (open|log)|A QR code or sticker on site opens|>Scan to open</i, rel);
   }
   assert.match(read("index.html").replace(/\s+/g, " "), /log book for each site, opened in the app or from a QR sticker/);
 });
