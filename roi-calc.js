@@ -5,7 +5,7 @@
 
 const SEAT_PRICES = Object.freeze({
   field: Object.freeze({ name: "Field", monthly: 29 }),
-  office: Object.freeze({ name: "Office", monthly: 45 }),
+  office: Object.freeze({ name: "Office", monthly: 49 }),
 });
 
 // Optional, separate, never included in the net figure.
@@ -78,6 +78,12 @@ function calcRoi(input = {}) {
   };
   addSeats(engineers, engineerSeat);
   addSeats(officeUsers, officeSeat);
+  // One free Field seat per company once it has an Office seat. The count shown stays the number of people.
+  const field = seatLines.find((l) => l.seat === "field");
+  if (field && seatLines.some((l) => l.seat === "office")) {
+    field.included = 1;
+    field.yearly -= field.unit * 12;
+  }
   const subscriptionPerYear = seatLines.reduce((sum, l) => sum + l.yearly, 0);
   const subscriptionPerMonth = subscriptionPerYear / 12;
 

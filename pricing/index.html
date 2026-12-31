@@ -99,10 +99,10 @@
         "offers": {
           "@type": "AggregateOffer",
           "lowPrice": "29.00",
-          "highPrice": "45.00",
+          "highPrice": "49.00",
           "priceCurrency": "GBP",
           "offerCount": "2",
-          "description": "Plus VAT. Per user: Field £29, Office £45 a month, or £290, £450 a year. Site log book £4 + VAT per site per year, added to any plan or taken on its own with no per-user plan. Book a demo.",
+          "description": "Plus VAT. Per user: Field £29, Office £49 a month, or £290, £490 a year. The first Field seat is included with Office. Site log book £4 + VAT per site per year, added to any plan or taken on its own with no per-user plan. Book a demo.",
           "offers": [
             {
               "@type": "Offer",
@@ -121,10 +121,10 @@
               "@type": "Offer",
               "name": "Office plan",
               "priceCurrency": "GBP",
-              "price": "45.00",
+              "price": "49.00",
               "priceSpecification": {
                 "@type": "UnitPriceSpecification",
-                "price": "45.00",
+                "price": "49.00",
                 "priceCurrency": "GBP",
                 "unitText": "per user per month",
                 "valueAddedTaxIncluded": false
@@ -267,7 +267,7 @@
               <h2>A seat for each person.</h2>
               <p>
                 Mix seats across your team and change them when you need to.
-                Office includes everything in Field.
+                Office includes everything in Field, and one free Field seat for your company.
               </p>
             </div>
             <p class="billing-status">
@@ -542,13 +542,13 @@
             </div>
             <div class="price-card price-card-highlight">
               <div class="price-name">Office</div>
-              <div class="price-for">For the people who plan, draw, buy and bill.</div>
+              <div class="price-for">Runs your office and includes your first engineer's Field seat.</div>
               <div class="plan-price">
                 <div class="price-cta-line">
-                  <span class="plan-amount">£45</span
+                  <span class="plan-amount">£49</span
                   ><span class="plan-period"> + VAT /user/month</span>
                 </div>
-                <p class="plan-year" style="margin: 6px 0 0; font-weight: 600">or £450 + VAT a year, 2 months free</p>
+                <p class="plan-year" style="margin: 6px 0 0; font-weight: 600">or £490 + VAT a year, 2 months free</p>
               </div>
               <ul class="price-list">
                 <li>
@@ -717,8 +717,10 @@
             <h2>AI suggests. You decide.</h2>
             <p>
               Field and Office seats include AI help. It can write up
-              rough site notes, suggest wording for a defect, and point out blanks or
+              rough site notes, suggest wording for a defect, read a label, an old
+              certificate or a consumer unit from a photo, and point out blanks or
               answers that disagree before you issue a certificate.
+              <a href="/features/#less-typing">How the photo tools work</a>.
             </p>
             <p>
               A person reads every suggestion and chooses whether to use it. AI
@@ -730,7 +732,7 @@
           <div class="seat-calc" id="seatCalc" aria-label="Work out your price">
             <h2>Work out your monthly cost.</h2>
             <p class="estimator-intro">
-              Put in how many of each seat you need. Log books are extra, at £4 + VAT per site per year.
+              Put in how many of each seat you need. With at least one Office seat, your first Field seat is included. Log books are extra, at £4 + VAT per site per year.
             </p>
             <noscript
               ><p>
@@ -755,7 +757,7 @@
                   min="0"
                   max="500"
                   value="2"
-                  data-price="45"
+                  data-price="49"
               /></label>
             </div>
             <div
@@ -765,13 +767,17 @@
               aria-atomic="true"
             >
               <div>
-                <span class="big" id="scMain">£235</span>
+                <span class="big" id="scMain">£214</span>
                 <span id="scMainLabel">+ VAT a month</span>
               </div>
               <p id="scNote">
                 Paid monthly, plus VAT. There is no minimum number of seats.
               </p>
             </div>
+            <p class="estimator-intro" id="team-examples">
+              <strong>Example teams, a month plus VAT:</strong>
+              1 office and 1 engineer, £49. 1 office and 2 engineers, £78. 1 office and 4 engineers, £136.
+            </p>
           </div>
 
           <div class="faq-list pricing-trial-faq">
@@ -912,7 +918,7 @@
             </p>
           </div>
             <p class="price-note" id="yearly">
-              <strong>Paying yearly: £290 for Field and £450 for Office, per user, plus VAT.</strong>
+              <strong>Paying yearly: £290 for Field and £490 for Office, per user, plus VAT, with your first Field seat included with Office.</strong>
               You choose monthly or yearly when you subscribe, and a year is paid up front. Users you add part way
               through are charged for the rest of that year. If you cancel, you keep access until the year ends and
               the rest isn't refunded.

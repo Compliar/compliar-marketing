@@ -1,5 +1,5 @@
 (() => {
-  const lists = [...document.querySelectorAll(".price-grid:not(.price-grid-pair) .price-card .price-list")];
+  const lists = [...document.querySelectorAll("#job-system .price-grid .price-card .price-list")];
   lists.forEach((list) => {
     const items = [...list.children];
     if (items.length <= 5) return;
@@ -45,10 +45,12 @@
       ? Math.min(500, Math.max(0, Math.floor(input.valueAsNumber)))
       : 0;
   function updateTotal() {
-    const monthly = inputs.reduce(
-      (total, input) => total + seatCount(input) * Number(input.dataset.price),
-      0,
-    );
+    const [field, office] = inputs;
+    // One Field seat is included for a company with an Office seat.
+    const free = seatCount(office) >= 1 && seatCount(field) >= 1 ? Number(field.dataset.price) : 0;
+    const monthly =
+      inputs.reduce((total, input) => total + seatCount(input) * Number(input.dataset.price), 0) -
+      free;
     document.getElementById("scMain").textContent = format(monthly);
     document.getElementById("scMainLabel").textContent = "+ VAT a month";
   }

@@ -332,7 +332,7 @@
       out(
         "roi-sub-detail",
         r.seatLines.length
-          ? r.seatLines.map((l) => `${l.count} \u00d7 ${l.name}`).join(" + ") +
+          ? r.seatLines.map((l) => `${l.count} \u00d7 ${l.name}${l.included ? ` (${l.included} included with Office)` : ""}`).join(" + ") +
               ", billed monthly" +
               ", ex VAT"
           : "no per-user plan"

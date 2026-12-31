@@ -37,14 +37,14 @@ test("worked example: 5 engineers on Field, 1 office user on Office, billed mont
   assert.equal(r.certsPerMonth, 173.33); // 5 * 8 * 52/12
   assert.equal(r.hoursPerMonth, 43.33); // 173.33 * 15 / 60
   assert.equal(r.valuePerMonth, 1083.33); // 43.333 * £25
-  assert.equal(r.subscriptionPerMonth, 190); // 5*29 + 1*45
-  assert.equal(r.netPerMonth, 893.33);
+  assert.equal(r.subscriptionPerMonth, 165); // 4*29 + 1*49: the first Field seat is included with Office
+  assert.equal(r.netPerMonth, 918.33);
 });
 
 test("mixed seats: default mix, overridden mix, and same-tier merging", () => {
   // Defaults: engineers Field, office users Office.
   const d = calcRoi({ ...base, engineers: 3, officeUsers: 2 });
-  assert.equal(d.subscriptionPerMonth, 3 * 29 + 2 * 45);
+  assert.equal(d.subscriptionPerMonth, 2 * 29 + 2 * 49);
   assert.deepEqual(
     d.seatLines.map((l) => [l.name, l.count]),
     [["Field", 3], ["Office", 2]]
@@ -52,17 +52,17 @@ test("mixed seats: default mix, overridden mix, and same-tier merging", () => {
 
   // Everyone on Office. Design is no longer sold: asking for it gets the default seat.
   const o = calcRoi({ ...base, engineers: 4, officeUsers: 2, engineerSeat: "office", officeSeat: "design" });
-  assert.equal(o.subscriptionPerMonth, 6 * 45);
+  assert.equal(o.subscriptionPerMonth, 6 * 49);
 
   // Both groups on the same tier merge into one line.
   const m = calcRoi({ ...base, engineers: 2, officeUsers: 3, engineerSeat: "office", officeSeat: "design" });
   assert.equal(m.seatLines.length, 1);
   assert.equal(m.seatLines[0].count, 5);
-  assert.equal(m.subscriptionPerMonth, 5 * 45);
+  assert.equal(m.subscriptionPerMonth, 5 * 49);
 
   // Lite is no longer sold: asking for it gets the default seat. Billing is monthly only.
   const l = calcRoi({ ...base, engineers: 4, officeUsers: 1, engineerSeat: "lite" });
-  assert.equal(l.subscriptionPerMonth, 4 * 29 + 45);
+  assert.equal(l.subscriptionPerMonth, 3 * 29 + 49);
   assert.deepEqual(
     l.seatLines.map((x) => [x.name, x.count]),
     [["Field", 4], ["Office", 1]]
@@ -71,7 +71,7 @@ test("mixed seats: default mix, overridden mix, and same-tier merging", () => {
   assert.equal("billing" in l.inputs, false);
   // A yearly request is ignored: the price is the monthly one.
   const y = calcRoi({ ...base, engineers: 3, officeUsers: 1, billing: "yearly" });
-  assert.equal(y.subscriptionPerMonth, 3 * 29 + 45);
+  assert.equal(y.subscriptionPerMonth, 2 * 29 + 49);
 
   // Unknown seat type falls back to the default for that group.
   const f = calcRoi({ ...base, engineers: 1, officeUsers: 0, engineerSeat: "platinum" });
@@ -89,8 +89,8 @@ test("negative net result is reported honestly", () => {
     hourlyCost: 20,
   });
   assert.equal(r.valuePerMonth, 14.44); // 8.667 certs * 5 min / 60 * 20
-  assert.equal(r.subscriptionPerMonth, 74); // 29 + 45
-  assert.equal(r.netPerMonth, -59.56);
+  assert.equal(r.subscriptionPerMonth, 49); // the one Field seat is included with Office
+  assert.equal(r.netPerMonth, -34.56);
   assert.ok(r.netPerYear < 0);
 
   // Visitor expects Compliar to take longer: time difference itself is negative.
@@ -163,18 +163,18 @@ test("optional current spend: blank leaves results unchanged, a figure is added 
   assert.equal(blank.currentSpendPerMonth, 0);
   assert.equal(blank.spendDifferencePerMonth, -without.subscriptionPerMonth);
 
-  // Pays £300 a month today; Compliar seats cost £190 on the base mix.
+  // Pays £300 a month today; Compliar seats cost £165 on the base mix.
   const r = calcRoi({ ...base, currentSpendPerMonth: 300 });
   assert.equal(r.currentSpendPerMonth, 300);
   assert.equal(r.currentSpendPerYear, 3600);
-  assert.equal(r.spendDifferencePerMonth, 110);
-  assert.equal(r.spendDifferencePerYear, 1320);
+  assert.equal(r.spendDifferencePerMonth, 135);
+  assert.equal(r.spendDifferencePerYear, 1620);
   assert.equal(r.netPerMonth, toPence(without.netPerMonth + 300));
   assert.equal(r.netPerYear, toPence(r.netPerMonth * 12));
 
   // Pays less today than Compliar would cost: difference is negative, net still honest.
   const cheaper = calcRoi({ ...base, currentSpendPerMonth: 100 });
-  assert.equal(cheaper.spendDifferencePerMonth, -90);
+  assert.equal(cheaper.spendDifferencePerMonth, -65);
   assert.equal(cheaper.netPerMonth, toPence(without.netPerMonth + 100));
 
   // Out-of-range and junk values clamp rather than break.

@@ -38,9 +38,9 @@ test("homepage hero uses the short outcome headline", () => {
   assert.doesNotMatch(html, /small and medium/i);
 });
 
-test("published prices are Field £29, Office £45 and £4 a log book, with no Design seat", () => {
+test("published prices are Field £29, Office £49 and £4 a log book, with no Design seat", () => {
   const html = fs.readFileSync(path.join(root, "pricing", "index.html"), "utf8");
-  for (const price of ["£29", "£45", "£290", "£450", "£4"]) {
+  for (const price of ["£29", "£49", "£290", "£490", "£4"]) {
     assert.match(html, new RegExp(price.replace("£", "£")));
   }
   assert.doesNotMatch(html, /£65|£95\b|£950|£650|Design seat/);
