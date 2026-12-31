@@ -62,11 +62,14 @@ test("a capacity above the largest size has no recommendation", () => {
   assert.equal(result.aboveMax, true);
 });
 
-test("the intruder calculator offers the same sizes as the fire one", () => {
+test("the intruder calculator uses the fire calculator's own sum and sizes", () => {
   const page = readFileSync(new URL("../intruder-alarm-battery-calculator/index.html", import.meta.url), "utf8");
-  const code = readFileSync(new URL("../fire-alarm-battery-calculator/battery.js", import.meta.url), "utf8");
-  const list = (text, start) => text.split(start)[1].split("]")[0].split(",").map(Number).filter(Boolean);
-  const fire = list(code, "const sizes = [");
-  assert.equal(fire[0], 1.2);
-  assert.deepEqual(list(page, "var s = ["), fire);
+  assert.match(page, /<script src="\/fire-alarm-battery-calculator\/battery\.js"><\/script>/);
+  assert.match(page, /window\.CompliarBattery\.batterySizing\(/);
+  assert.doesNotMatch(page, /1\.25 \* \(|function pickSize/);
+  // The worked example on the page: 150 mA for 12 h, 0.8 A for 15 minutes.
+  const example = batterySizing({ i1A: 0.15, t1h: 12, i2A: 0.8, t2h: 0.25 });
+  assert.deepEqual([example.d, example.cmin.toFixed(2), example.size], [1.75, "2.69", 3.2]);
+  // 100 mA for 12 h, 3 A for 30 minutes: 5 Ah, as in the app (it used to say 4 here).
+  assert.equal(batterySizing({ i1A: 0.1, t1h: 12, i2A: 3, t2h: 0.5 }).size, 5);
 });
