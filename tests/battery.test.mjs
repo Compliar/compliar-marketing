@@ -29,7 +29,7 @@ for (const vector of vectors) {
 }
 
 test("pickSize compares the unrounded capacity and includes every listed size", () => {
-  for (const size of [1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5, 7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20, 24, 38, 65, 100, 120]) {
+  for (const size of [1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5, 7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20, 24]) {
     assert.equal(pickSize(size), size);
   }
   // A small load now gets a small battery instead of being rounded up to 7 Ah.
@@ -43,7 +43,8 @@ test("pickSize compares the unrounded capacity and includes every listed size", 
   assert.equal(pickSize(7.21), 8);
   assert.equal(pickSize(17.51), 18);
   assert.equal(pickSize(18.01), 20);
-  assert.equal(pickSize(24.01), 38);
+  assert.equal(pickSize(24), 24);
+  assert.equal(pickSize(24.01), null);
   assert.equal(pickSize(12.0001), 14);
   assert.equal(pickSize(120.01), null);
 });
@@ -56,7 +57,7 @@ test("batterySizing keeps precision when selecting a size", () => {
 
 test("a capacity above the largest size has no recommendation", () => {
   const result = batterySizing({ i1A: 2, t1h: 72, i2A: 10, t2h: 1 });
-  assert.ok(result.cmin > 120);
+  assert.ok(result.cmin > 24);
   assert.equal(result.size, null);
   assert.equal(result.aboveMax, true);
 });

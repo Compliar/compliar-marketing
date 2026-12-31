@@ -2,7 +2,7 @@
 // when manufacturer-specific discharge data is not supplied.
 function pickSize(cmin) {
   // The same list as the app (STANDARD_BATTERY_SIZES), so both suggest the same battery.
-  const sizes = [1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5, 7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20, 24, 38, 65, 100, 120];
+  const sizes = [1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5, 7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20, 24];
   return sizes.find((size) => size >= cmin) ?? null;
 }
 

@@ -484,8 +484,7 @@
             <h3>Common battery sizes</h3>
             <p>
               The calculator rounds up to 1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5,
-              7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20, 24, 38, 65, 100 or 120
-              Ah. Check the power supply's maximum battery
+              7, 7.2, 8, 9, 10, 12, 14, 15, 17, 18, 20 or 24 Ah. Check the power supply's maximum battery
               size and charging current before fitting a bigger one.
             </p>
           </div>
@@ -794,7 +793,7 @@
       function pickSize(c) {
         var s = [
           1.2, 2.1, 2.3, 2.6, 3.2, 4, 4.5, 5, 7, 7.2, 8, 9, 10, 12, 14, 15, 17,
-          18, 20, 24, 38, 65, 100, 120,
+          18, 20, 24,
         ];
         for (var i = 0; i < s.length; i++) {
           if (s[i] >= c) return s[i];
@@ -818,7 +817,7 @@
         document.getElementById("needOut").textContent =
           "Calculated: " + need.toFixed(2) + " Ah";
         document.getElementById("sizeOut").textContent =
-          size === null ? "Above 120" : size;
+          size === null ? "Above 24" : size;
         var work =
           "Capacity = 1.25 × (" +
           sb +
@@ -832,7 +831,7 @@
           need.toFixed(2) +
           " Ah.";
         if (size === null) {
-          work += " Above 120 Ah: use a larger power supply or split the load.";
+          work += " Above 24 Ah: use a larger power supply or split the load.";
         }
         document.getElementById("workOut").textContent = work;
       }
