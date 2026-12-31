@@ -8509,3 +8509,10 @@ a.shot {
     padding: 24px 20px;
   }
 }
+@media (min-width: 721px) {
+  .home-pricing-grid.two-by-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 820px;
+    margin-inline: auto;
+  }
+}
