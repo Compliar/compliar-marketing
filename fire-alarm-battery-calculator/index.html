@@ -559,15 +559,16 @@
               Under Annex E.1.3, use the next highest available size if Cmin is
               not an exact available size. The calculator compares the unrounded
               capacity against these common 12 V valve-regulated sizes, from the
-              small 1.2 Ah units used in compact power supplies up to 120 Ah:
+              small 1.2 Ah units used in compact power supplies up to 24 Ah:
             </p>
             <div class="size-chips">
               <span>1.2 Ah</span><span>2.1 Ah</span><span>2.3 Ah</span>
-              <span>3.2 Ah</span><span>4 Ah</span><span>5 Ah</span>
-              <span>7 Ah</span><span>7.2 Ah</span><span>9 Ah</span>
-              <span>12 Ah</span><span>17 Ah</span><span>18 Ah</span>
-              <span>24 Ah</span><span>38 Ah</span> <span>65 Ah</span
-              ><span>100 Ah</span><span>120 Ah</span>
+              <span>2.6 Ah</span><span>3.2 Ah</span><span>4 Ah</span>
+              <span>4.5 Ah</span><span>5 Ah</span><span>7 Ah</span>
+              <span>7.2 Ah</span><span>8 Ah</span><span>9 Ah</span>
+              <span>10 Ah</span><span>12 Ah</span><span>14 Ah</span>
+              <span>15 Ah</span><span>17 Ah</span><span>18 Ah</span>
+              <span>20 Ah</span><span>24 Ah</span>
             </div>
             <p style="font-size: 0.92rem; color: var(--muted)">
               Panels with a 24 V supply normally use two 12 V batteries wired in
@@ -935,7 +936,7 @@
         document.getElementById("needOut").textContent =
           "Calculated: " + result.cmin.toFixed(2) + " Ah";
         document.getElementById("sizeOut").textContent = result.aboveMax
-          ? "Above 120"
+          ? "Above 24"
           : result.size;
         var work =
           "Cmin = 1.25 × (" +
@@ -965,7 +966,7 @@
         }
         if (result.aboveMax) {
           work +=
-            " Above 120 Ah: use a larger power supply or split the load across more than one supply.";
+            " Above 24 Ah: use a larger power supply or split the load across more than one supply.";
         }
         document.getElementById("workOut").textContent = work;
       }
