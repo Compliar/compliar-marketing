@@ -8561,3 +8561,35 @@ a.shot {
     box-shadow: none;
   }
 }
+
+/* Phone screenshots: on a phone every row of app screens is one swipe row, each screen about 75% of the width. Desktop grid unchanged. */
+@media (max-width: 767px) {
+  .screens-phone {
+    display: flex;
+    grid-template-columns: none;
+    gap: 16px;
+    margin-inline: -16px;
+    padding: 4px 16px 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .screens-phone .phone-device,
+  .screens-phone > figure {
+    flex: 0 0 75%;
+    width: 75%;
+    max-width: none;
+    margin: 0;
+    scroll-snap-align: start;
+    box-shadow: none;
+  }
+  .screens-phone .phone-device img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .screens-phone figcaption {
+    white-space: normal;
+  }
+}
