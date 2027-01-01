@@ -8517,7 +8517,42 @@ a.shot {
   }
 }
 
-/* Snag lists and site audits: the row of phones under the words */
+/* Snag lists and site audits: the row of phones under the words. On a phone it swipes, one readable screen at a time. */
 .audit-shots {
   margin-top: 40px;
+}
+.report-hero {
+  margin: 36px 0 0;
+  max-width: 980px;
+}
+.report-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.report-hero figcaption {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--muted-on-navy);
+}
+.section-cta {
+  margin-top: 8px;
+}
+@media (max-width: 720px) {
+  .screens-phone.audit-shots {
+    display: flex;
+    gap: 16px;
+    margin-inline: calc(50% - 50vw);
+    padding: 4px max(16px, calc(50vw - 50%)) 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .audit-shots .phone-device {
+    flex: 0 0 78%;
+    max-width: 320px;
+    scroll-snap-align: start;
+    box-shadow: none;
+  }
 }
