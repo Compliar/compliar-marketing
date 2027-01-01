@@ -8543,8 +8543,8 @@ a.shot {
 .section-cta {
   margin-top: 8px;
 }
-@media (max-width: 720px) {
-  .screens-phone.audit-shots {
+@media (max-width: 767px) {
+  .screens-phone {
     display: flex;
     gap: 16px;
     margin-inline: -16px;
@@ -8554,9 +8554,9 @@ a.shot {
     scroll-padding-inline: 16px;
     -webkit-overflow-scrolling: touch;
   }
-  .audit-shots .phone-device {
-    flex: 0 0 78%;
-    max-width: 320px;
+  .screens-phone .phone-device {
+    flex: 0 0 84%;
+    max-width: 360px;
     scroll-snap-align: start;
     box-shadow: none;
   }
