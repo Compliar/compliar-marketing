@@ -8523,7 +8523,12 @@ a.shot {
 }
 .report-hero {
   margin: 36px 0 0;
-  max-width: 980px;
+  max-width: 560px;
+}
+@media (min-width: 1001px) {
+  .screens-phone.audit-shots-3 {
+    grid-template-columns: repeat(3, minmax(0, 300px));
+  }
 }
 .report-hero img {
   display: block;
