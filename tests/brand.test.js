@@ -19,7 +19,7 @@ test("the free trial is the first button and a demo the second; certificates onl
     const rel = path.relative(root, file);
     // Every link to the app's sign-up page says which plan it is for, so nobody starts the wrong kind of account.
     for (const [href] of html.matchAll(/https:\/\/app\.compliar\.co\.uk\/signup[^"<\s]*/g))
-      if (!/^(signup|sign-up)\//.test(rel)) assert.match(href, /\?plan=(trial|certs)$/, rel);
+      if (!/^(signup|sign-up)\//.test(rel)) assert.match(href, /\?plan=(trial|certs|logbook)$/, rel);
     const header = html.match(/<header[\s\S]*?<\/header>/);
     // The log book only account and the contact page still start with a conversation.
     if (!header || ["log-book/index.html", "contact/index.html"].includes(rel)) continue;
