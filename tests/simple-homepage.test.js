@@ -18,9 +18,10 @@ function htmlFiles(dir = root) {
 
 test("the homepage stays short and links to the deeper pages", () => {
   const main = read("index.html").match(/<main[\s\S]*<\/main>/)[0];
-  assert.ok((main.match(/<section\b/g) || []).length <= 5);
+  // Six since 1 January 2027: Keiran asked for a snag list and site audit section.
+  assert.ok((main.match(/<section\b/g) || []).length <= 6);
   const words = main.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
-  assert.ok(words < 450, `${words} words`);
+  assert.ok(words < 530, `${words} words`);
   for (const p of [...DEEPER, "features", "pricing", "fire-log-book-software"])
     assert.ok(main.includes(`href="/${p}/"`), p);
 });

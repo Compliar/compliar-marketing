@@ -8516,3 +8516,8 @@ a.shot {
     margin-inline: auto;
   }
 }
+
+/* Snag lists and site audits: the row of phones under the words */
+.audit-shots {
+  margin-top: 40px;
+}
